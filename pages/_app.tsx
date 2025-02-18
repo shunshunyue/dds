@@ -1,0 +1,104 @@
+import type { AppProps } from "next/app";
+import "../style/normalize.css";
+import '../style/global.css'; // 新增对 Tailwind CSS 全局样式的引入
+import { IntlProvider } from "react-intl";
+import { registeredMessages } from "utils/translation";
+import '../public/antd.min.css';
+import enUS from "antd/lib/locale/en_US";
+import zhCN from "antd/lib/locale/zh_CN";
+import { Locale } from "antd/es/locale";
+import { getLanguageFromCookies, useGetLanguage } from "common/api-lib";
+import { NextPageContext } from "next";
+import { useEffect, useRef, useState } from "react";
+import { App, Spin, ConfigProvider } from "antd";
+import '../style/fonts/iconfont/iconfont.css'
+import NextHeade from "components/web-header";
+import { Provider } from 'jotai'
+import localforage from "localforage";
+
+interface LocaleInfo {
+  antd: Locale;
+  reactIntl: string;
+  urlSuffix: string;
+}
+
+const langToLocaleMap = {
+  en: {
+    antd: enUS,
+    reactIntl: "en-US",
+    urlSuffix: "-en",
+  },
+  cn: {
+    antd: zhCN,
+    reactIntl: "zh-CN",
+    urlSuffix: "-cn",
+  },
+};
+
+function langToLocale(lang: string): LocaleInfo {
+  return (
+    langToLocaleMap[lang] ?? langToLocaleMap["cn"] ?? langToLocaleMap["en"]
+  );
+}
+
+export const getServerSideProps = async (context: NextPageContext) => {
+  const lang = getLanguageFromCookies(context);
+  return {
+    props: {
+      lang,
+    },
+  };
+};
+
+function MyApp({ Component, pageProps }: AppProps) {
+  const [locale, setLocale] = useState<any>();
+  const [messages, setMessages] = useState<any>();
+  const [loading, setLoading] = useState(true); // 初始状态为 true
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localforage.config({
+        driver: [localforage.INDEXEDDB, localforage.LOCALSTORAGE, localforage.WEBSQL],
+        name: 'DS',
+        version: 1.0,
+        storeName: 'deepseekC', // 应用程序的存储名称
+      });
+      const lang = useGetLanguage();
+      const locale = langToLocale(lang);
+      const messages = registeredMessages[lang];
+      setLocale(locale);
+      setMessages(messages);
+      setLoading(false); // 数据加载完成后设置为 false
+    }
+  }, []);
+
+
+  if (loading) {
+    return (
+      <div style={{ minHeight: '100vh', minWidth: "100vw", display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <Spin />
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <NextHeade />
+      <ConfigProvider locale={locale?.antd} theme={{
+        token: {
+          colorPrimary: '#4d6bfe',
+        },
+      }}>
+        <IntlProvider locale={locale?.reactIntl} messages={messages}>
+          <Provider>
+            <App>
+              <Component {...pageProps} />
+            </App>
+          </Provider>
+        </IntlProvider>
+      </ConfigProvider>
+    </>
+  );
+}
+
+export default MyApp;
