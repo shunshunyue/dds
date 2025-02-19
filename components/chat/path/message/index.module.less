@@ -1,0 +1,73 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.userM {
+  width: 100%;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+  padding-bottom: 32px;
+  display: flex;
+
+  .M-center {
+    max-width: calc(100% - 48px);
+    font-size: 16px;
+    line-height: 28px;
+    color: #262626;
+    padding: 8px 20px;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background-color: #eff6ff;
+    border-radius: 14px;
+    max-width: calc(100% - 48px);
+    position: relative;
+  }
+}
+
+.ChatM {
+  display: flex;
+  gap: 20px;
+
+  .text {
+    font-size: 17px;
+    line-height: 26px;
+    color: rgb(64 64 64);
+  }
+}
+
+.Collapse {
+  background-color: inherit;
+  margin-bottom: 13px;
+
+  .text-box {
+    font-size: 16px;
+    line-height: 26px;
+    color: #8b8b8b;
+  }
+
+  :global {
+    .ant-collapse-header {
+      padding: 7px 14px !important;
+      border-radius: 10px !important;
+      width: fit-content;
+      font-size: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      background-color: rgb(245 245 245);
+    }
+
+    .ant-collapse-content {
+      border-left: 2px solid #e5e5e5;
+      padding-left: 13px;
+      border-radius: 0;
+
+      .ant-collapse-content-box {
+        padding-top: 0 !important;
+        padding: 0;
+      }
+    }
+  }
+}

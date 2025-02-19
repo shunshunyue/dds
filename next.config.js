@@ -20,7 +20,8 @@ module.exports = withPlugins([pluginAntdLess, withTM], {
     ignoreDuringBuilds: true,
   },
   async rewrites() {
-    const target = process.env.NEXT_PUBLIC_FLORA_NEXT_SERVER_SITE
+    const target = process.env.NEXT_PUBLIC_SERVER_SITE
+    console.log('target', target)
     if (!target) {
       return {};
     }
@@ -28,11 +29,11 @@ module.exports = withPlugins([pluginAntdLess, withTM], {
     return {
       beforeFiles: [
 
-        // {
-        //   source: '/blobs/filds/:path*',  // 前端请求路径
-        //   destination: `${process.env.NEXT_PUBLIC_FLORA_NEXT_SERVER_SITE}/blobs/filds:path*`,  // 代理到的后端 API 地址
-        //   basePath: false,
-        // },
+        {
+          source: '/ds/:path*',  // 前端请求路径
+          destination: `${process.env.NEXT_PUBLIC_SERVER_SITE}/:path*`,  // 代理到的后端 API 地址
+          basePath: false,
+        },
       ],
       afterFiles: [],
       fallback: [

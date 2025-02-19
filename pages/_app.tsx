@@ -87,6 +87,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       <ConfigProvider locale={locale?.antd} theme={{
         token: {
           colorPrimary: '#4d6bfe',
+          fontFamily: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Oxygen, Open Sans, sans-serif'
         },
       }}>
         <IntlProvider locale={locale?.reactIntl} messages={messages}>

@@ -1,0 +1,73 @@
+import React, { useState } from 'react';
+import styles from './index.module.less';
+import { LockOutlined, UserOutlined } from '@ant-design/icons';
+import { Button, Checkbox, Form, Input, Flex, message } from 'antd';
+import Link from 'next/link';
+import { useRequest } from 'utils/request';
+import Cookie from 'js-cookie'
+import { useRouter } from 'next/router';
+
+const App: React.FC = () => {
+  const [loading, setLoading] = useState<boolean>(false)
+  const router = useRouter()
+
+  const onFinish = async (values: any) => {
+    setLoading(true)
+    const res = await useRequest<{
+      token: string
+    }>('/user/login', {
+      method: 'POST',
+      data: values,
+    }, true).finally(() => {
+      setLoading(false)
+    })
+    if (res.message !== 'Login successful!') {
+      return message.error('登录失败')
+    }
+    localStorage.setItem("token", res.data.token)
+    Cookie.set("sbt_token", res.data.token)
+    router.push('/')
+    setLoading(false)
+
+  };
+
+  return (
+    <div className={styles['root']} >
+      <div className={styles['title']}>登录</div>
+      <div className={styles['login-box']}>
+        <Form
+          name="login"
+          initialValues={{ remember: true }}
+          style={{ maxWidth: 360 }}
+          onFinish={onFinish}
+        >
+          <Form.Item
+            name="email"
+            rules={[
+              { required: true, message: '请输入您的邮箱' },
+              { message: '请输入正确的邮箱', type: "email" }
+            ]}
+          >
+            <Input prefix={<UserOutlined />} placeholder="请输入您的邮箱" />
+          </Form.Item>
+
+          <Form.Item
+            name="password"
+            rules={[{ required: true, message: '请输出您的密码' }]}
+          >
+            <Input prefix={<LockOutlined />} type="password" placeholder="请输出您的密码" />
+          </Form.Item>
+
+          <Form.Item>
+            <Button loading={loading} block type="primary" htmlType="submit">
+              登录
+            </Button>
+          </Form.Item>
+        </Form>
+        <div className={styles['to-register']}>没有账号去，<Link className={styles['link']} href={'/register'}>注册</Link> </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;

@@ -1,13 +1,35 @@
 import { CommentOutlined, MenuFoldOutlined, MoreOutlined, UserOutlined } from '@ant-design/icons'
 import styles from './index.module.less'
 import { Avatar, Button, Dropdown, MenuProps, Popover, Tooltip } from 'antd'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useSetAtom } from 'jotai'
 import { historical, historicalRecordsStora, sidebarIsExpandAtom } from 'store/menu/menuStore'
+import { useRouter } from 'next/router'
+import Link from 'next/link'
+import { Chatcontroller, chatsAtom } from 'store/chat/chat'
 
 
 export const ProblemBox = () => {
   const setSidebarIsExpand = useSetAtom(sidebarIsExpandAtom)
-  const historicalRecords = useAtomValue(historicalRecordsStora)
+  const [historicalRecords] = useAtom(historicalRecordsStora)
+  const [_, setChats] = useAtom(chatsAtom)
+  const router = useRouter()
+
+
+  const addChat = () => {
+    Chatcontroller.abort()
+    setTimeout(() => {
+      setChats({
+        message: [],
+        isloading: false,
+        conversationsUUid: "",
+      })
+    }, 0)
+
+    router.push(`/`)
+  }
+
+
+
 
   return (
     <div className={styles['root']}>
@@ -22,7 +44,7 @@ export const ProblemBox = () => {
 
       </div>
       <div style={{ margin: ' 0 2px 0 14px' }}>
-        <Button className={styles['add-chat-button']} type="primary" icon={<CommentOutlined style={{ fontSize: 22 }} />}>
+        <Button onClick={addChat} className={styles['add-chat-button']} type="primary" icon={<CommentOutlined style={{ fontSize: 22 }} />}>
           开启新对话
         </Button>
       </div>
@@ -43,7 +65,10 @@ export const ProblemBox = () => {
 
 const ChatItem = (props: historical) => {
   const { id, lable } = props
-  console.log(props)
+  const router = useRouter()
+  const munuID = router.query.id as string
+  const isSelect = munuID === id
+
   const items: MenuProps['items'] = [
     {
       key: '1',
@@ -56,22 +81,25 @@ const ChatItem = (props: historical) => {
 
 
   ];
-
-
-
-  return <div className={styles['item-root']}>
-    <div className={styles['left']}>
-      <div className={styles['label']}>{lable}</div>
-      <div className={styles['zz']}></div>
-      <div className={styles['zz2']}></div>
-    </div>
-    <div className={styles['right']}>
-      <Dropdown trigger={['click']} menu={{ items }} placement="bottomLeft">
-        <div className={styles['mode-icon']}>
-          <MoreOutlined style={{ fontSize: 18 }} />
+  return <div onClick={() => {
+    Chatcontroller.abort()
+  }}>
+    <Link href={`/chat/${id}`}    >
+      <div className={styles['item-root']} style={{ backgroundColor: isSelect ? 'rgb(239 246 255)' : 'inherit' }}>
+        <div className={styles['left']}>
+          <div className={styles['label']}>{lable}</div>
+          <div className={styles['zz']}></div>
+          <div className={styles['zz2']}></div>
         </div>
-      </Dropdown>
-    </div>
+        <div className={styles['right']} style={{ display: isSelect ? 'block' : "none" }}>
+          <Dropdown trigger={['click']} menu={{ items }} placement="bottomLeft">
+            <div className={styles['mode-icon']}>
+              <MoreOutlined style={{ fontSize: 18 }} />
+            </div>
+          </Dropdown>
+        </div>
+      </div>
+    </Link>
   </div>
 
 }
