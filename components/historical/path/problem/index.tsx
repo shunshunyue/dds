@@ -1,6 +1,6 @@
 import { CommentOutlined, MenuFoldOutlined, MoreOutlined, UserOutlined } from '@ant-design/icons'
 import styles from './index.module.less'
-import { Avatar, Button, Dropdown, MenuProps, Popover, Tooltip } from 'antd'
+import { Avatar, Button, Dropdown, MenuProps, Tooltip } from 'antd'
 import { useAtom, useSetAtom } from 'jotai'
 import { historical, historicalRecordsStora, sidebarIsExpandAtom } from 'store/menu/menuStore'
 import { useRouter } from 'next/router'

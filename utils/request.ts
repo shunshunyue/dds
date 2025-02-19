@@ -1,8 +1,6 @@
 import useSWR, { KeyedMutator } from 'swr';
-import crypto from 'crypto';
 import { parseCookies } from './tool';
 import { message } from 'antd';
-import router from 'next/router';
 
 // 定义请求选项的类型
 interface RequestOptions {
@@ -46,7 +44,7 @@ export function buildURLWithParamsNo(url: string, params: any): string {
 }
 // 定义 fetcher 函数
 const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): Promise<FetcherResponse<T | { data: FetcherResponse<any>, headers: Headers }>> => {
-  const { method = 'GET', data, ctx, headers, type = "bn" } = options || {};
+  const { method = 'GET', data, ctx, headers } = options || {};
   if (!url) {
     throw new Error('url is required');
   }

@@ -1,0 +1,60 @@
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+// 配置对象
+export const config = {
+  noTokenRequiredPaths: [
+    "/login",
+    "/register",
+  ], // 不需要 Token 认证的路径
+  staticAsset: ['.png', "/_next/", "/static/", "/api", "/ds"]
+};
+
+export default function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // 1. 排除不需要处理的路径，如静态资源
+  if (isStaticAsset(pathname)) {
+    return NextResponse.next();
+  }
+
+  // 2. 处理认证逻辑
+  if (isTokenRequired(pathname)) {
+    return handleAuthentication(request);
+  }
+
+  // 如果不需要 Token 验证，继续处理请求
+  return NextResponse.next();
+}
+
+export const middlewareConfig = {
+  matcher: ['/:path*'], // 匹配所有路径
+};
+
+// 判断是否为静态资源路径的函数
+function isStaticAsset(pathname: string): boolean {
+  return config.staticAsset.some((item) => pathname.includes(item));
+}
+
+// 判断当前路径是否需要 Token 验证
+function isTokenRequired(pathname: string): boolean {
+  return !config.noTokenRequiredPaths.includes(pathname);
+
+}
+
+// 处理认证逻辑的函数
+function handleAuthentication(request: NextRequest): NextResponse {
+  const sbt_token = request.cookies.get('token');
+
+  // 如果没有 token，重定向到登录页
+  if (!sbt_token) {
+    return NextResponse.redirect(new URL(getUrl(`/login`), request.url));
+  }
+
+  // 如果有 token，继续处理请求
+  return NextResponse.next();
+}
+
+const getUrl = (pathname: any) => {
+  return `${pathname}`;
+}

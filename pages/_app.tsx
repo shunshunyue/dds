@@ -9,7 +9,7 @@ import zhCN from "antd/lib/locale/zh_CN";
 import { Locale } from "antd/es/locale";
 import { getLanguageFromCookies, useGetLanguage } from "common/api-lib";
 import { NextPageContext } from "next";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { App, Spin, ConfigProvider } from "antd";
 import '../style/fonts/iconfont/iconfont.css'
 import NextHeade from "components/web-header";

@@ -1,7 +1,6 @@
-import { NextApiRequest, NextApiResponse } from 'next';
 import { EventSourcePolyfill } from 'event-source-polyfill';
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+export default function handler(req: any, res: any) {
   if (req.method !== 'GET') {
     res.status(405).end(); // Method Not Allowed
     return;
@@ -23,7 +22,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     res.flush()
   };
 
-  eventSource.onerror = function (err) {
+  eventSource.onerror = function () {
     eventSource.close();
     res.end();
   };

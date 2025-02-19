@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styles from './index.module.less';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
-import { Button, Checkbox, Form, Input, Flex, message } from 'antd';
+import { Button, Form, Input, message } from 'antd';
 import Link from 'next/link';
 import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie'
@@ -25,7 +25,7 @@ const App: React.FC = () => {
       return message.error('登录失败')
     }
     localStorage.setItem("token", res.data.token)
-    Cookie.set("sbt_token", res.data.token)
+    Cookie.set("token", res.data.token)
     router.push('/')
     setLoading(false)
 
