@@ -1,16 +1,17 @@
-import { Button, message } from 'antd'
+import { Button, message, Spin } from 'antd'
 import styles from './index.module.less'
 import { InputSubmit } from './path/input'
 import { Message } from './path/message'
 import { CommentOutlined } from '@ant-design/icons'
-import { Chatcontroller, chatsAtom } from 'store/chat/chat'
+import { chatConfig, Chatcontroller, chatsAtom, chatType } from 'store/chat/chat'
 import { useAtom } from 'jotai'
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router'
-import { useRequest } from 'utils/request'
+import localforage from 'localforage'
 
 export const Chat = () => {
   const [chats, setChats] = useAtom(chatsAtom)
+  const [loading, setLoading] = useState(true)
 
   const chatEndRef = useRef<HTMLDivElement>(null);
   const router = useRouter()
@@ -22,14 +23,20 @@ export const Chat = () => {
   }, [chats]);
 
   const getMessage = async () => {
-    const res = await useRequest<{
-      token: string
-    }>('/messages', {
-      data: {
-        conversation_uuid: munuID,
-      },
-    }, true)
-    message.info(JSON.stringify(res))
+    // 先从本地取
+    const localChat = await localforage.getItem<chatType>(chatConfig.ChatStoragePrefix + munuID)
+    // const res = await useRequest<{
+    //   token: string
+    // }>('/messages', {
+    //   data: {
+    //     conversation_uuid: munuID,
+    //   },
+    // }, true)
+    // message.info(JSON.stringify(res))
+    if (localChat) {
+      setChats(localChat)
+    }
+    setLoading(false)
   }
 
   const addChat = () => {
@@ -49,25 +56,35 @@ export const Chat = () => {
     }
   }, [munuID])
 
+
+
+
+
   return <div className={styles['root']}>
-    <div className={styles['chat-header']}>
-      {/* <div className={styles['title']}>{ }</div> */}
-    </div>
-    {chats.message.length === 0 && <NoMessage />}
+    {loading ? <div style={{ minHeight: '100%', minWidth: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>
+      <Spin />
+    </div> : <>
+      <div className={styles['chat-header']}>
+        {/* <div className={styles['title']}>{ }</div> */}
+      </div>
+      {chats.message.length === 0 && <NoMessage />}
 
-    {!!chats.message.length && <div className={styles['chat-mess']}>
-      <Message />
-    </div>}
+      {!!chats.message.length && <div className={styles['chat-mess']}>
+        <Message />
+      </div>}
 
-    {!!chats.message.length && <div className={styles['add-chat']}>
-      <Button onClick={addChat} className={styles['add-chat-button']} type="primary" icon={<CommentOutlined style={{ fontSize: 22 }} />}>
-        开启新对话
-      </Button>
-    </div>}
-    <div className={styles['chat-input']}>
-      <InputSubmit />
-    </div>
-    <div ref={chatEndRef} />
+      {!!chats.message.length && <div className={styles['add-chat']}>
+        <Button onClick={addChat} className={styles['add-chat-button']} type="primary" icon={<CommentOutlined style={{ fontSize: 22 }} />}>
+          开启新对话
+        </Button>
+      </div>}
+      <div className={styles['chat-input']}>
+        <InputSubmit />
+      </div>
+      <div ref={chatEndRef} />
+
+    </>}
+
   </div>
 }
 

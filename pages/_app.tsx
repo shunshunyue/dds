@@ -43,6 +43,8 @@ function langToLocale(lang: string): LocaleInfo {
 
 export const getServerSideProps = async (context: NextPageContext) => {
   const lang = getLanguageFromCookies(context);
+
+
   return {
     props: {
       lang,

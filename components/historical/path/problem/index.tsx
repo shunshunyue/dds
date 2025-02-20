@@ -1,20 +1,23 @@
 import { CommentOutlined, MenuFoldOutlined, MoreOutlined, UserOutlined } from '@ant-design/icons'
 import styles from './index.module.less'
-import { Avatar, Button, Dropdown, MenuProps, Tooltip } from 'antd'
-import { useAtom, useSetAtom } from 'jotai'
+import { App, Avatar, Button, Dropdown, MenuProps, Tooltip } from 'antd'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { historical, historicalRecordsStora, sidebarIsExpandAtom } from 'store/menu/menuStore'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
-import { Chatcontroller, chatsAtom } from 'store/chat/chat'
+import { chatConfig, Chatcontroller, chatsAtom } from 'store/chat/chat'
+import { openDetailMode } from 'components/detail-mode-api'
+import { userInfoAtom } from 'store/user/user'
+import localforage from 'localforage'
 
 
 export const ProblemBox = () => {
   const setSidebarIsExpand = useSetAtom(sidebarIsExpandAtom)
   const [historicalRecords] = useAtom(historicalRecordsStora)
+  const userInfo = useAtomValue(userInfoAtom)
   const [_, setChats] = useAtom(chatsAtom)
+  const { modal } = App.useApp()
   const router = useRouter()
-
-
   const addChat = () => {
     Chatcontroller.abort()
     setTimeout(() => {
@@ -27,8 +30,28 @@ export const ProblemBox = () => {
 
     router.push(`/`)
   }
+  const openUserInfo = () => {
+    openDetailMode({
+      type: 'info',
+      modal,
+      title: '个人信息',
+      column: 1,
+      noFooter: true,
+      descriptions: [
+        {
+          title: ' ',
+          items: [
+            { label: '邮箱', content: userInfo?.email },
+            { label: '手机号', content: userInfo?.mobile },
+          ]
+        },
 
-
+      ],
+      onCancel: () => {
+        console.log('取消');
+      }
+    })
+  }
 
 
   return (
@@ -49,12 +72,12 @@ export const ProblemBox = () => {
         </Button>
       </div>
       <div className={styles['chat-list']}>
-        {historicalRecords.map((item) => {
+        {historicalRecords && (historicalRecords as historical[]).map((item) => {
           return <ChatItem {...item} />
         })}
       </div>
       <div className={styles['footer-box']}>
-        <div className={styles['userInfo']}>
+        <div className={styles['userInfo']} onClick={openUserInfo}>
           <Avatar size="large" icon={<UserOutlined />} />
           <div>个人信息</div>
         </div>
@@ -65,18 +88,37 @@ export const ProblemBox = () => {
 
 const ChatItem = (props: historical) => {
   const { id, lable } = props
+  const setHistoricalRecords = useSetAtom(historicalRecordsStora)
   const router = useRouter()
   const munuID = router.query.id as string
   const isSelect = munuID === id
-
+  const [_, setChats] = useAtom(chatsAtom)
   const items: MenuProps['items'] = [
     {
       key: '1',
       label: (
-        <a target="_blank" rel="noopener noreferrer" href="https://www.antgroup.com">
+        <a>
           删除
         </a>
       ),
+      onClick: async () => {
+        setHistoricalRecords(async (val) => {
+          const pre: any = await val
+          const newArr = pre.filter((item: { id: string }) => item.id !== id)
+          return newArr
+        })
+        await localforage.removeItem(chatConfig.ChatStoragePrefix + id)
+        Chatcontroller.abort()
+        setTimeout(() => {
+          setChats({
+            message: [],
+            isloading: false,
+            conversationsUUid: "",
+          })
+        }, 0)
+
+        router.push(`/`)
+      },
     },
 
 
@@ -84,7 +126,7 @@ const ChatItem = (props: historical) => {
   return <div onClick={() => {
     Chatcontroller.abort()
   }}>
-    <Link href={`/chat/${id}`}    >
+    <Link href={`/chat/${id}`}>
       <div className={styles['item-root']} style={{ backgroundColor: isSelect ? 'rgb(239 246 255)' : 'inherit' }}>
         <div className={styles['left']}>
           <div className={styles['label']}>{lable}</div>

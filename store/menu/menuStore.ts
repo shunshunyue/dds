@@ -1,57 +1,11 @@
 import { atom } from 'jotai'
-import { atomWithStorage } from 'jotai/utils'
+import { createPersistedAtom } from 'utils/persistentAtom'
 
 export type historical = {
   id: string
   lable: string
 
 }
-export const historicalRecordsStora = atomWithStorage<historical[]>('historicalRecords', [
-  {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  },
-  {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  }, {
-    id: '1',
-    lable: '测试sfsfsfsegsgsgsgsggdsfsffsfffsfss'
-  },
-
-])
+export const historicalRecordsStora = createPersistedAtom<historical[]>('historicalRecords', [])
 export const sidebarIsExpandAtom = atom(true)
 

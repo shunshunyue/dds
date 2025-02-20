@@ -1,4 +1,5 @@
 import { atom, SetStateAction } from "jotai";
+import localforage from "localforage";
 import Router from "next/router";
 import { historical } from "store/menu/menuStore";
 import { fetchResults } from "utils/flowFetchResults";
@@ -35,7 +36,7 @@ export const chatsAtom = atom<chatType>({
 
 
 
-export const saveChatMessage = async (message: userChatsType, chatStore: [chatType, SetAtom<[SetStateAction<chatType>], void>], historicalRecordsAtom: [historical[], SetAtom<[SetStateAction<historical[]>], void>], index: number) => {
+export const saveChatMessage = async (message: userChatsType, chatStore: [chatType, SetAtom<[SetStateAction<chatType>], void>], historicalRecordsAtom: [any, SetAtom<[SetStateAction<historical[]>], void>], index: number) => {
   const { role, content } = message;
   const [chat, setChat] = chatStore;
   const [historicalRecords, setHistoricalRecords] = historicalRecordsAtom;
@@ -70,14 +71,18 @@ export const saveChatMessage = async (message: userChatsType, chatStore: [chatTy
 
     id: uuidv4(),
   }
-
-
-  setChat((currentChats) => ({
-    ...currentChats,
-    isloading: true,
-    conversationsUUid: uuid,
-    message: [...currentChats.message, chatMessage, assistantMessage],
-  }));
+  setChat((currentChats) => {
+    //存储
+    if (currentChats.conversationsUUid) {
+      localforage.setItem(chatConfig.ChatStoragePrefix + currentChats.conversationsUUid, currentChats)
+    }
+    return {
+      ...currentChats,
+      isloading: true,
+      conversationsUUid: uuid,
+      message: [...currentChats.message, chatMessage, assistantMessage],
+    }
+  });
 
   await seveAssistantChatMessage(message, historicalRecordsAtom, chatStore, index, uuid)
 };
@@ -101,15 +106,17 @@ const seveAssistantChatMessage = async (message: userChatsType, historicalRecord
             text: (currentChats.message[index + 1] as assistantChatsType)?.content.text || '',
           },
           isloading: false,
-
           id: (currentChats.message[index + 1] as assistantChatsType)?.id || uuidv4(),
         }
-
-        return {
+        const newChats = {
           ...currentChats,
-
           message: [...currentChats.message],
         }
+        //存储
+        if (currentChats.conversationsUUid) {
+          localforage.setItem(chatConfig.ChatStoragePrefix + currentChats.conversationsUUid, newChats)
+        }
+        return newChats
       });
       // handle thinking data
     },
@@ -129,17 +136,21 @@ const seveAssistantChatMessage = async (message: userChatsType, historicalRecord
           isloading: false,
           id: (currentChats.message[index + 1] as assistantChatsType)?.id || uuidv4(),
         }
-        return {
+        const newChats = {
           ...currentChats,
-
           message: [...currentChats.message],
         }
+        //存储
+        if (currentChats.conversationsUUid) {
+          localforage.setItem(chatConfig.ChatStoragePrefix + currentChats.conversationsUUid, newChats)
+        }
+        return newChats
       });
       // handle text data
     },
     () => {
-
-      setHistoricalRecords((currentRecords) => {
+      setHistoricalRecords(async (val) => {
+        const currentRecords = await val
         const currentRecord = currentRecords.find((item) => item.id === conversationsUUid)
         if (currentRecord && currentRecord.lable == '新对话') {
           // 取前10个字符
@@ -148,8 +159,6 @@ const seveAssistantChatMessage = async (message: userChatsType, historicalRecord
         return [...currentRecords]
       })
       setChat((currentChats) => {
-
-
         currentChats.message[index + 1] = {
           role: "assistant",
           content: {
@@ -159,15 +168,19 @@ const seveAssistantChatMessage = async (message: userChatsType, historicalRecord
           isloading: false,
           id: (currentChats.message[index + 1] as assistantChatsType)?.id || uuidv4(),
         }
-        return {
+        //存储
+        const data = {
           ...currentChats,
           isloading: false,
-
           message: [...currentChats.message],
         }
+        if (currentChats.conversationsUUid) {
+          localforage.setItem(chatConfig.ChatStoragePrefix + currentChats.conversationsUUid, data)
+        }
+        return data
       });
-      // handle completion
 
+      // handle completion
     }
   )
 }
@@ -176,4 +189,8 @@ const seveAssistantChatMessage = async (message: userChatsType, historicalRecord
 export let Chatcontroller: AbortController = new AbortController();
 export const changeChatcontroller = () => {
   Chatcontroller = new AbortController()
+}
+
+export const chatConfig = {
+  ChatStoragePrefix: 'chatM'
 }

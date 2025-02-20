@@ -4,10 +4,10 @@ import localforage from "localforage";
 /**
  * 创建一个支持 localforage 持久化的 Jotai 原子
  * @param {string} key - 存储的键名
- * @param {any} initialValue - 初始值
- * @returns {import('jotai').Atom<any>} - 返回一个持久化的 Jotai 原子
+ * @param {T} initialValue - 初始值
+ * @returns {import('jotai').WritableAtom<T, T, void>} - 返回一个持久化的 Jotai 原子
  */
-export function createPersistedAtom(key: string, initialValue: any) {
+export function createPersistedAtom<T>(key: string, initialValue: T) {
   return atomWithStorage(
     key,
     initialValue,

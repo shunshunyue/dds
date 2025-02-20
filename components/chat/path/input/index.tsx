@@ -46,7 +46,7 @@ export const InputSubmit = () => {
             onChange={(e) => setValue(e.target.value)}
             className={styles['TextArea']}
             placeholder="给他发消息"
-            autoSize={{ minRows: 3, maxRows: 99999 }}
+            autoSize={{ minRows: 3, maxRows: 10 }}
             onKeyDown={handleKeyDown} // 监听键盘事件
           />
         </div>
