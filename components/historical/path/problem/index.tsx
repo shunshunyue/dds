@@ -72,8 +72,8 @@ export const ProblemBox = () => {
         </Button>
       </div>
       <div className={styles['chat-list']}>
-        {historicalRecords && (historicalRecords as historical[]).map((item) => {
-          return <ChatItem {...item} />
+        {(historicalRecords as historical[]).map((item) => {
+          return <ChatItem key={item.id} {...item} />
         })}
       </div>
       <div className={styles['footer-box']}>

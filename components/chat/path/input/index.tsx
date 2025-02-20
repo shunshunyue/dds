@@ -11,7 +11,7 @@ const { TextArea } = Input;
 export const InputSubmit = () => {
   const [value, setValue] = React.useState('');
   const chatss = useAtom(chatsAtom)
-  const historicalRecordsAtom = useAtom(historicalRecordsStora)
+  const historicalRecordsAtom: any = useAtom(historicalRecordsStora)
 
 
   const handleKeyDown = (e) => {

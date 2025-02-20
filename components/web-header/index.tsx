@@ -1,5 +1,5 @@
 import Head from "next/head";
-import Icon from "public/serach-logo.png";
+// import Icon from "public/serach-logo.png";
 
 // 网页栏头部信息配置
 const NextHeade = (props: { title?: string; linkIcon?: string }) => {
@@ -7,7 +7,7 @@ const NextHeade = (props: { title?: string; linkIcon?: string }) => {
     <>
       <Head>
         <title>{props?.title || "DS"}</title>
-        <link rel="icon" sizes="any" href={props?.linkIcon || Icon?.src}></link>
+        {/* <link rel="icon" sizes="any" href={props?.linkIcon || Icon?.src}></link> */}
       </Head>
     </>
   );

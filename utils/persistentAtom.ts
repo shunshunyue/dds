@@ -14,11 +14,11 @@ export function createPersistedAtom<T>(key: string, initialValue: T) {
     {
       getItem: async (key) => {
         const value = await localforage.getItem(key);
-        return value !== null ? value : initialValue; // 如果 localforage 中没有值，返回初始值
+        return value !== null ? value as any : initialValue; // 如果 localforage 中没有值，返回初始值
       },
       setItem: (key, value) => localforage.setItem(key, value),
       removeItem: (key) => localforage.removeItem(key),
     }
-  );
+  ) as any;
 }
 

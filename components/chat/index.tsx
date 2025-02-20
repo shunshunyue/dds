@@ -1,4 +1,4 @@
-import { Button, message, Spin } from 'antd'
+import { Button, Spin } from 'antd'
 import styles from './index.module.less'
 import { InputSubmit } from './path/input'
 import { Message } from './path/message'
@@ -24,19 +24,25 @@ export const Chat = () => {
 
   const getMessage = async () => {
     // 先从本地取
-    const localChat = await localforage.getItem<chatType>(chatConfig.ChatStoragePrefix + munuID)
-    // const res = await useRequest<{
-    //   token: string
-    // }>('/messages', {
-    //   data: {
-    //     conversation_uuid: munuID,
-    //   },
-    // }, true)
-    // message.info(JSON.stringify(res))
-    if (localChat) {
-      setChats(localChat)
+    try {
+      const localChat = await localforage.getItem<chatType>(chatConfig.ChatStoragePrefix + munuID)
+      // const res = await useRequest<{
+      //   token: string
+      // }>('/messages', {
+      //   data: {
+      //     conversation_uuid: munuID,
+      //   },
+      // }, true)
+      // message.info(JSON.stringify(res))
+      if (localChat) {
+        setChats(localChat)
+      }
+      console.log(localChat);
+      setLoading(false)
+    } catch (err) {
+      console.log(err);
     }
-    setLoading(false)
+
   }
 
   const addChat = () => {
@@ -54,6 +60,8 @@ export const Chat = () => {
     if (munuID && chats.conversationsUUid !== munuID) {
       getMessage()
     }
+    setLoading(false)
+
   }, [munuID])
 
 
