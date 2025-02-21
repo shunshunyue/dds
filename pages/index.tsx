@@ -4,6 +4,8 @@ import { useSetAtom } from 'jotai';
 import React, { useEffect } from 'react';
 import { userInfoAtom, userInfoType } from 'store/user/user';
 import { useRequest } from 'utils/request';
+import styles from './index.module.less';
+import { Header } from 'components/h2-header';
 
 
 const HomePage = () => {
@@ -23,9 +25,16 @@ const HomePage = () => {
     getUserInfo()
   }, [])
   return (
-    <div className='flex h-[100vh] w-[100vw]'>
-      <Historical />
-      <Chat />
+    <div className={styles['root']}>
+      <div className={styles['header']}>
+        <Header />
+      </div>
+      <div className={styles['historical']}>
+        <Historical />
+      </div>
+      <div className={styles['Chat']}>
+        <Chat />
+      </div>
     </div>
   );
 };

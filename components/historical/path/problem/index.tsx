@@ -11,7 +11,10 @@ import { userInfoAtom } from 'store/user/user'
 import localforage from 'localforage'
 
 
-export const ProblemBox = () => {
+export const ProblemBox = (props: {
+
+  cloneCall?: () => void,
+}) => {
   const setSidebarIsExpand = useSetAtom(sidebarIsExpandAtom)
   const [historicalRecords] = useAtom(historicalRecordsStora)
   const userInfo = useAtomValue(userInfoAtom)
@@ -60,6 +63,10 @@ export const ProblemBox = () => {
         <div className={styles['logo-text']}>DSSSSSS</div>
         <Tooltip title="收起边栏">
           <div className={styles['retract-icon']} onClick={() => {
+            if (props?.cloneCall) {
+              props?.cloneCall()
+              return
+            }
             setSidebarIsExpand(false)
           }} >
             <MenuFoldOutlined style={{ fontSize: 24, color: '#8b8b8b' }} /></div>

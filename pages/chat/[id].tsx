@@ -1,7 +1,8 @@
 import { Chat } from 'components/chat';
 import { Historical } from 'components/historical';
 import React from 'react';
-
+import styles from './index.module.less';
+import { Header } from 'components/h2-header';
 
 
 const HomePage = () => {
@@ -9,9 +10,16 @@ const HomePage = () => {
 
 
   return (
-    <div className='flex h-[100vh] w-[100vw]'>
-      <Historical />
-      <Chat />
+    <div className={styles['root']}>
+      <div className={styles['header']}>
+        <Header />
+      </div>
+      <div className={styles['historical']}>
+        <Historical />
+      </div>
+      <div className={styles['Chat']}>
+        <Chat />
+      </div>
     </div>
   );
 };

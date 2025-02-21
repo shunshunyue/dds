@@ -75,6 +75,7 @@ function MyApp({ Component, pageProps }: AppProps) {
   }, []);
 
 
+
   if (loading) {
     return (
       <div style={{ minHeight: '100vh', minWidth: "100vw", display: "flex", justifyContent: "center", alignItems: "center" }}>

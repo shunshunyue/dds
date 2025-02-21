@@ -9,7 +9,7 @@ import { Retract } from './path/retract'
 
 export const Historical = () => {
   const sidebarIsExpand = useAtomValue(sidebarIsExpandAtom)
-  return <div style={{ width: sidebarIsExpand ? 260 : 68 }} className={styles['root']}>
+  return <div style={{ width: sidebarIsExpand ? 310 : 68 }} className={styles['root']}>
     {sidebarIsExpand && <ProblemBox />}
     {!sidebarIsExpand && <Retract />}
   </div>

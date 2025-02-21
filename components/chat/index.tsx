@@ -68,10 +68,9 @@ export const Chat = () => {
 
 
 
-  return <div className={styles['root']}>
-    {loading ? <div style={{ minHeight: '100%', minWidth: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>
-      <Spin />
-    </div> : <>
+  return <Spin wrapperClassName={styles['Spin']} spinning={loading} >
+    <div className={styles['root']}>
+
       <div className={styles['chat-header']}>
         {/* <div className={styles['title']}>{ }</div> */}
       </div>
@@ -91,9 +90,9 @@ export const Chat = () => {
       </div>
       <div ref={chatEndRef} />
 
-    </>}
 
-  </div>
+    </div>
+  </Spin>
 }
 
 const NoMessage = () => {

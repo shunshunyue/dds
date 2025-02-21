@@ -1,1 +1,53 @@
-.root {}
+.root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+
+  .header {
+    width: 100%;
+  }
+
+  .Chat {
+    width: 100%;
+  }
+}
+
+// 媒体查询 在 768px 以下，切换为垂直布局
+
+@media screen and (max-width: 768px) {
+  .root {
+    flex-direction: column;
+  }
+
+  .historical {
+    display: none;
+  }
+
+  .header {
+    display: block;
+  }
+
+  .Chat {
+    height: calc(100vh - 46px);
+  }
+}
+
+// 媒体查询 在 768px 以下，切换为垂直布局
+
+@media screen and (min-width: 768px) {
+  .root {
+    flex-direction: row;
+  }
+
+  .header {
+    display: none;
+  }
+
+  .historical {
+    display: block;
+  }
+
+  .Chat {
+    height: 100vh;
+  }
+}
