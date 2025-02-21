@@ -15,6 +15,8 @@ import '../style/fonts/iconfont/iconfont.css'
 import NextHeade from "components/web-header";
 import { Provider } from 'jotai'
 import localforage from "localforage";
+import { GlobalC } from "components/global";
+
 
 interface LocaleInfo {
   antd: Locale;
@@ -96,6 +98,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         <IntlProvider locale={locale?.reactIntl} messages={messages}>
           <Provider>
             <App>
+              <GlobalC />
               <Component {...pageProps} />
             </App>
           </Provider>
