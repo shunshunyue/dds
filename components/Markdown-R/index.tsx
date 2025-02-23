@@ -4,7 +4,7 @@ import styles from "./index.module.less"
 export const MarkdownR = (props: { children: string }) => {
 
 
-  return <div className={styles['root']}>
+  return <div className={styles['markdown-container']}>
     <Markdown
       children={props.children}
       components={{
