@@ -28,7 +28,7 @@ const App: React.FC = () => {
     Cookie.set("token", res.data.token)
 
     router.push('/')
-    setLoading(false)
+    // setLoading(false)
 
   };
 
