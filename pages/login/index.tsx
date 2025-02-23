@@ -18,9 +18,7 @@ const App: React.FC = () => {
     }>('/user/login', {
       method: 'POST',
       data: values,
-    }, true).finally(() => {
-      setLoading(false)
-    })
+    }, true)
     if (res.message !== 'Login successful!') {
       return message.error('登录失败')
     }
