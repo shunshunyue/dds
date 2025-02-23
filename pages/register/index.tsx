@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from './index.module.less';
-import { LockOutlined, PhoneOutlined, UserOutlined } from '@ant-design/icons';
+import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message } from 'antd';
 import Link from 'next/link';
 import { useRequest } from 'utils/request';
@@ -48,7 +48,7 @@ const App: React.FC = () => {
           >
             <Input prefix={<UserOutlined />} placeholder="请输入您的邮箱" />
           </Form.Item>
-          <Form.Item
+          {/* <Form.Item
             name="mobile"
             rules={[
               { required: true, message: '请输入您的手机号' },
@@ -59,7 +59,7 @@ const App: React.FC = () => {
             ]}
           >
             <Input prefix={<PhoneOutlined />} placeholder="请输入您的手机号" />
-          </Form.Item>
+          </Form.Item> */}
           <Form.Item
             name="password"
             rules={[{ required: true, message: '请输出您的密码' }]}
