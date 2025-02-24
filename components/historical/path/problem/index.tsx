@@ -174,7 +174,7 @@ const ChatItem = (props: historical) => {
         <div className={styles['left']}>
           <div className={styles['label']}>{lable}</div>
           <div className={styles['zz']}></div>
-          <div className={styles['zz2']}></div>
+          <div className={styles['zz2']} style={{ display: isSelect ? "block" : "none" }}></div>
         </div>
         <div className={styles['right']} style={{ display: isSelect ? 'block' : "none" }}>
           <Dropdown menu={{ items }} placement="bottomLeft">

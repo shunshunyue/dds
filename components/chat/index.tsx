@@ -23,6 +23,7 @@ export const Chat = () => {
   }, [chats]);
   const getMessage = async () => {
     // 先从本地取
+    setLoading(true)
     try {
       let localChat = await localforage.getItem<chatType>(chatConfig.ChatStoragePrefix + munuID)
       const last_id = localChat?.message[localChat?.message.length - 1]?.b_id
