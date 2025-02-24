@@ -1,7 +1,7 @@
 // markdown.less
 
 @line-height-base: 1.6;
-@spacing-unit: 16px;
+@spacing-unit: 14px;
 @border-radius: 4px;
 @theme-color: #0078d4;
 
@@ -11,6 +11,8 @@
   p {
     line-height: @line-height-base;
     margin: @spacing-unit 0;
+    white-space: pre-line;
+
   }
 
   // 标题层级
@@ -22,6 +24,7 @@
   h6 {
     margin: (@spacing-unit * 1.5) 0 @spacing-unit;
     font-weight: 600;
+    white-space: pre-line;
 
     &:first-child {
       margin-top: 0;
@@ -54,7 +57,7 @@
         content: '•';
         position: absolute;
         left: -@spacing-unit;
-        color: inherit;
+        color: rgb(139 139 139);
       }
     }
 
@@ -68,16 +71,21 @@
   // 有序列表
   ol {
     margin: @spacing-unit 0;
-    // padding-left: @spacing-unit * 2;
+    padding-left: @spacing-unit * 2;
     list-style-type: decimal; // 确保显示数字序号
 
     li {
       margin: (@spacing-unit / 2) 0;
       line-height: @line-height-base;
-      list-style-position: inside; // 确保序号在内容内部
+
+      // list-style-position: inside; // 确保序号在内容内部
+      &::marker {
+        color: rgb(139 139 139);
+      }
 
       // 嵌套有序列表
       ol {
+        padding-left: 0;
         list-style-type: lower-alpha; // 嵌套列表使用字母序号
         margin: (@spacing-unit / 2) 0;
       }

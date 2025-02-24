@@ -3,16 +3,16 @@ import styles from './index.module.less'
 import { InputSubmit } from './path/input'
 import { Message } from './path/message'
 import { CommentOutlined } from '@ant-design/icons'
-import { chatConfig, Chatcontroller, chatsAtom, chatType } from 'store/chat/chat'
+import { chatConfig, Chatcontroller, chatsAtom, chatType, messageType } from 'store/chat/chat'
 import { useAtom } from 'jotai'
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router'
 import localforage from 'localforage'
-
+import { useRequest } from 'utils/request'
+import { v4 as uuidv4 } from 'uuid';
 export const Chat = () => {
   const [chats, setChats] = useAtom(chatsAtom)
   const [loading, setLoading] = useState(true)
-
   const chatEndRef = useRef<HTMLDivElement>(null);
   const router = useRouter()
   const munuID = router.query.id as string
@@ -21,23 +21,52 @@ export const Chat = () => {
       chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [chats]);
-
   const getMessage = async () => {
     // 先从本地取
     try {
-      const localChat = await localforage.getItem<chatType>(chatConfig.ChatStoragePrefix + munuID)
-      // const res = await useRequest<{
-      //   token: string
-      // }>('/messages', {
-      //   data: {
-      //     conversation_uuid: munuID,
-      //   },
-      // }, true)
-      // message.info(JSON.stringify(res))
+      let localChat = await localforage.getItem<chatType>(chatConfig.ChatStoragePrefix + munuID)
+      const last_id = localChat?.message[localChat?.message.length - 1]?.b_id
+      if (!localChat) {
+        localChat = {
+          message: [],
+          isloading: false,
+          conversationsUUid: munuID,
+        }
+      }
+      const res = await useRequest('/messages', {
+        data: {
+          conversation_uuid: munuID,
+          last_id: last_id,
+        },
+      }, true) as any
+      let message: messageType = []
+      for (let i = 0; i < res.data?.length; i++) {
+        const element = res.data[i];
+        message = [...message, {
+          role: "user",
+          content: element.req_text,
+          id: uuidv4(),
+          b_id: element.id,
+        },
+        {
+          role: "assistant",
+          content: {
+            text: element.ai_text,
+            thinking: element.think_text
+          },
+          id: uuidv4(),
+          isloading: false,
+          b_id: element.id,
+        }
+        ]
+      }
+      if (!!message.length) {
+        localChat && (localChat.message = [...localChat?.message || [], ...message])
+      }
       if (localChat) {
         setChats(localChat)
+        await localforage.setItem(chatConfig.ChatStoragePrefix + munuID, localChat)
       }
-      console.log(localChat);
       setLoading(false)
     } catch (err) {
       console.log(err);
@@ -59,8 +88,9 @@ export const Chat = () => {
   useEffect(() => {
     if (munuID && chats.conversationsUUid !== munuID) {
       getMessage()
+    } else {
+      setLoading(false)
     }
-    setLoading(false)
 
   }, [munuID])
 
@@ -68,8 +98,10 @@ export const Chat = () => {
 
 
 
-  return <Spin wrapperClassName={styles['Spin']} spinning={loading} >
-    <div className={styles['root']}>
+  return <div className={styles['root']}>
+    {loading ? <div className='w-[100%] h-[100%] flex justify-center items-center '>
+      <Spin />
+    </div> : <>
 
       <div className={styles['chat-header']}>
         {/* <div className={styles['title']}>{ }</div> */}
@@ -89,10 +121,12 @@ export const Chat = () => {
         <InputSubmit />
       </div>
       <div ref={chatEndRef} />
+    </>}
 
 
-    </div>
-  </Spin>
+
+
+  </div>
 }
 
 const NoMessage = () => {

@@ -1,6 +1,6 @@
 import { CommentOutlined, MenuFoldOutlined, MoreOutlined, UserOutlined } from '@ant-design/icons'
 import styles from './index.module.less'
-import { App, Avatar, Button, Dropdown, MenuProps, Tooltip } from 'antd'
+import { App, Avatar, Button, Dropdown, MenuProps, Spin, Tooltip } from 'antd'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import { historical, historicalRecordsStora, sidebarIsExpandAtom } from 'store/menu/menuStore'
 import { useRouter } from 'next/router'
@@ -9,6 +9,8 @@ import { chatConfig, Chatcontroller, chatsAtom } from 'store/chat/chat'
 import { openDetailMode } from 'components/detail-mode-api'
 import { userInfoAtom } from 'store/user/user'
 import localforage from 'localforage'
+import { useEffect, useState } from 'react'
+import { useRequest } from 'utils/request'
 
 
 export const ProblemBox = (props: {
@@ -16,9 +18,10 @@ export const ProblemBox = (props: {
   cloneCall?: () => void,
 }) => {
   const setSidebarIsExpand = useSetAtom(sidebarIsExpandAtom)
-  const [historicalRecords] = useAtom(historicalRecordsStora)
+  const [historicalRecords, setHistoricalRecords] = useAtom(historicalRecordsStora)
   const userInfo = useAtomValue(userInfoAtom)
   const [_, setChats] = useAtom(chatsAtom)
+  const [loading, setLoading] = useState(true)
   const { modal } = App.useApp()
   const router = useRouter()
   const addChat = () => {
@@ -51,10 +54,32 @@ export const ProblemBox = (props: {
 
       ],
       onCancel: () => {
-        console.log('取消');
       }
     })
   }
+  const initHistoricalRecords = async () => {
+    if (!!historicalRecords.length) {
+      setLoading(false)
+      return
+    }
+    setLoading(true)
+    const res = await useRequest('/conversations', {
+      method: 'GET',
+    }, true) as any
+    const data = res.data.map((item) => {
+      return {
+        lable: item.title,
+        id: item.conversation_uuid,
+        created_at: item.created_at,
+      }
+    })
+    setHistoricalRecords(data)
+    setLoading(false)
+  }
+  useEffect(() => {
+    // 同步用户远程记录
+    initHistoricalRecords()
+  }, [])
 
 
   return (
@@ -79,10 +104,17 @@ export const ProblemBox = (props: {
         </Button>
       </div>
       <div className={styles['chat-list']}>
-        {(historicalRecords as historical[]).map((item) => {
+        {loading && <div className='w-[100%] h-[100%] flex justify-center items-center '>
+          <Spin spinning={loading} >
+
+          </Spin>
+        </div>}
+        {!loading && (historicalRecords as historical[]).map((item) => {
           return <ChatItem key={item.id} {...item} />
         })}
       </div>
+
+
       <div className={styles['footer-box']}>
         <div className={styles['userInfo']} onClick={openUserInfo}>
           <Avatar size="large" icon={<UserOutlined />} />
@@ -109,9 +141,13 @@ const ChatItem = (props: historical) => {
         </a>
       ),
       onClick: async () => {
-        setHistoricalRecords(async (val) => {
-          const pre: any = await val
+        setHistoricalRecords((val) => {
+          const pre: any = val
           const newArr = pre.filter((item: { id: string }) => item.id !== id)
+          useRequest(`/conversation/${id}`, {
+            method: 'DELETE',
+
+          }, true) as any
           return newArr
         })
         await localforage.removeItem(chatConfig.ChatStoragePrefix + id)
@@ -141,7 +177,7 @@ const ChatItem = (props: historical) => {
           <div className={styles['zz2']}></div>
         </div>
         <div className={styles['right']} style={{ display: isSelect ? 'block' : "none" }}>
-          <Dropdown trigger={['click']} menu={{ items }} placement="bottomLeft">
+          <Dropdown menu={{ items }} placement="bottomLeft">
             <div className={styles['mode-icon']}>
               <MoreOutlined style={{ fontSize: 18 }} />
             </div>

@@ -1,16 +1,17 @@
 import { changeChatcontroller, Chatcontroller } from 'store/chat/chat';
-import { v4 as uuidv4 } from 'uuid';
 export async function fetchResults(
   messages: string,
+  uuid: string,
+
   onThinkingData: (data: any) => void,
   onTextData: (data: any) => void,
-  onCompletion: () => void
+  onCompletion: () => void,
 ) {
   try {
     changeChatcontroller()
     const query = encodeURIComponent(messages);
     const apiUrl = "/api/chat";
-    const response = await fetch(`${apiUrl}?message=${query}&conversation_uuid=${uuidv4()}`, {
+    const response = await fetch(`${apiUrl}?message=${query}&conversation_uuid=${uuid}`, {
       method: `GET`,
       signal: Chatcontroller.signal,
       headers: {

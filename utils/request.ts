@@ -88,7 +88,6 @@ const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): 
   }
   let finalUrl = url;
   let body: null | string = null;
-
   // 根据请求方法处理 URL 和请求体
   if (method === 'GET' && cleanedData) {
     finalUrl = buildURLWithParams(finalUrl, cleanedData);

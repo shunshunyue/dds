@@ -21,7 +21,6 @@ module.exports = withPlugins([pluginAntdLess, withTM], {
   },
   async rewrites() {
     const target = process.env.NEXT_PUBLIC_SERVER_SITE
-    console.log('target', target)
     if (!target) {
       return {};
     }
