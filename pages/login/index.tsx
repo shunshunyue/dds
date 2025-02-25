@@ -23,7 +23,7 @@ const App: React.FC = () => {
       return message.error('登录失败')
     }
     localStorage.setItem("token", res.data.token)
-    Cookie.set("token", res.data.token)
+    Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
 
     router.push('/')
     // setLoading(false)
