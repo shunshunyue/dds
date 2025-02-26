@@ -54,7 +54,7 @@ export const GlobalC = () => {
           </div>
           <div className={styles['cost']}>
             <div>$</div>
-            <div>19.9</div>
+            <div>{process.env.NEXT_PUBLIC_PAY_AMOUAT}</div>
             <div>/</div>
             <div>年</div>
           </div>
