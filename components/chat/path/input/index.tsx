@@ -29,7 +29,7 @@ export const InputSubmit = () => {
     // 这里可以添加提交逻辑，例如获取输入内容并处理
     //往
     const QANum = chatss[0].message.filter((item) => item.role === 'user').length
-    if (QANum > Number(process.env.NEXT_PUBLIC_NO_VIP_QANUM)) {
+    if (QANum >= Number(process.env.NEXT_PUBLIC_NO_VIP_QANUM)) {
       setUpgradeShow(true)
       return
     }
