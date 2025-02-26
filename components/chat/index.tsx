@@ -133,7 +133,7 @@ export const Chat = () => {
 const NoMessage = () => {
 
   return <div className={styles['NoMessage']}>
-    <div className={styles['title1']}>我是 DeepSeek Global，很高兴见到你！</div>
+    <div className={styles['title1']}>我是 DeepSeek，很高兴见到你！</div>
     <div className={styles['title2']}>我可以帮你写代码、读文件、写作各种创意内容，请把你的任务交给我吧~
     </div>
   </div>
