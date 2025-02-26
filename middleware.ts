@@ -12,10 +12,16 @@ export const config = {
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const sbt_token = request.cookies.get('token');
 
   // 1. 排除不需要处理的路径，如静态资源
   if (isStaticAsset(pathname)) {
     return NextResponse.next();
+  }
+
+  // 如果有 token 并且访问的是 /login 或 /register，重定向到 /
+  if (sbt_token && (pathname === '/login' || pathname === '/register')) {
+    return NextResponse.redirect(new URL(getUrl(`/`), request.url));
   }
 
   // 2. 处理认证逻辑

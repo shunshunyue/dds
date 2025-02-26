@@ -1,10 +1,12 @@
-import { Button, Modal } from "antd";
+import { Button, message, Modal } from "antd";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { userInfoAtom, userInfoType } from "store/user/user";
 import { useRequest } from "utils/request";
 import styles from './index.module.less'
 import { upgradeShowAtom } from "store/upgrade/upgrade";
+import { user_token } from "utils/getb-token";
+import { isInIframe } from "utils/ifInifarme";
 declare const Stripe: any; // 全局声明 Stripe
 export const GlobalC = () => {
   const [userInfo, setUserInfo] = useAtom(userInfoAtom)
@@ -14,7 +16,7 @@ export const GlobalC = () => {
     const userInfo = await useRequest<userInfoType>('/user/info', {
       method: "GET",
       data: {
-        token: localStorage.getItem("token")
+        token: user_token
       }
     }, true);
     if (userInfo.data?.id) {
@@ -29,16 +31,22 @@ export const GlobalC = () => {
   }, [])
 
   const upgrade = async () => {
-    setLoading(true)
-    const stripe = Stripe(process.env.NEXT_PUBLIC_PAY_PUBLIC_KEY); // 你的 Stripe 公钥
-    const session = await useRequest<any>('/create-checkout-session', {
-      method: "POST",
-      data: {
-        token: localStorage.getItem("token"),
-        amount: process.env.NEXT_PUBLIC_PAY_AMOUAT
-      }
-    }, true) as any;
-    stripe.redirectToCheckout({ sessionId: session.id });
+    if (isInIframe()) {
+      message.warning("请在打开的新标签页购买后重新打开插件")
+      window.parent.postMessage({ action: "open-new-tab", url: "" }, "*");
+    } else {
+      setLoading(true)
+      const stripe = Stripe(process.env.NEXT_PUBLIC_PAY_PUBLIC_KEY); // 你的 Stripe 公钥
+      const session = await useRequest<any>('/create-checkout-session', {
+        method: "POST",
+        data: {
+          token: user_token,
+          amount: process.env.NEXT_PUBLIC_PAY_AMOUAT
+        }
+      }, true) as any;
+      stripe.redirectToCheckout({ sessionId: session.id });
+    }
+
   }
 
 
