@@ -69,6 +69,12 @@ export const Chat = () => {
         await localforage.setItem(chatConfig.ChatStoragePrefix + munuID, localChat)
       }
       setLoading(false)
+      setTimeout(() => {
+        if (chatEndRef.current) {
+          chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 0)
+
     } catch (err) {
       console.log(err);
     }
