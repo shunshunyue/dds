@@ -40,6 +40,8 @@ export const Retract = () => {
           items: [
             { label: '邮箱', content: userInfo?.email },
             { label: '手机号', content: userInfo?.mobile },
+            { label: '有效期', content: !!userInfo?.valid_date ? userInfo?.valid_date : '-' },
+
           ]
         },
 
