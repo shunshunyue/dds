@@ -3,8 +3,9 @@ import { ArrowUpOutlined } from '@ant-design/icons';
 import styles from './index.module.less';
 import { Button, Input } from 'antd';
 import { chatsAtom, saveChatMessage } from 'store/chat/chat';
-import { useAtom } from 'jotai';
+import { useAtom, useSetAtom } from 'jotai';
 import { historicalRecordsStora } from 'store/menu/menuStore';
+import { upgradeShowAtom } from 'store/upgrade/upgrade';
 
 const { TextArea } = Input;
 
@@ -12,6 +13,7 @@ export const InputSubmit = () => {
   const [value, setValue] = React.useState('');
   const chatss = useAtom(chatsAtom)
   const historicalRecordsAtom: any = useAtom(historicalRecordsStora)
+  const setUpgradeShow = useSetAtom(upgradeShowAtom)
 
 
   const handleKeyDown = (e) => {
@@ -26,6 +28,11 @@ export const InputSubmit = () => {
   const handleSubmit = async () => {
     // 这里可以添加提交逻辑，例如获取输入内容并处理
     //往
+    const QANum = chatss[0].message.filter((item) => item.role === 'user').length
+    if (QANum > Number(process.env.NEXT_PUBLIC_NO_VIP_QANUM)) {
+      setUpgradeShow(true)
+      return
+    }
     setValue(''); // 清空输入框
 
     await saveChatMessage({

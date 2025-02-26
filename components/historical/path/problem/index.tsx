@@ -1,4 +1,4 @@
-import { CommentOutlined, MenuFoldOutlined, MoreOutlined, UserOutlined } from '@ant-design/icons'
+import { CommentOutlined, MenuFoldOutlined, MoreOutlined, RocketTwoTone, UserOutlined } from '@ant-design/icons'
 import styles from './index.module.less'
 import { App, Avatar, Button, Dropdown, MenuProps, Spin, Tooltip } from 'antd'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
@@ -7,10 +7,11 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import { chatConfig, Chatcontroller, chatsAtom } from 'store/chat/chat'
 import { openDetailMode } from 'components/detail-mode-api'
-import { userInfoAtom } from 'store/user/user'
+import { progressAtom, userInfoAtom } from 'store/user/user'
 import localforage from 'localforage'
 import { useEffect, useState } from 'react'
 import { useRequest } from 'utils/request'
+import { upgradeShowAtom } from 'store/upgrade/upgrade'
 
 
 export const ProblemBox = (props: {
@@ -20,6 +21,8 @@ export const ProblemBox = (props: {
   const setSidebarIsExpand = useSetAtom(sidebarIsExpandAtom)
   const [historicalRecords, setHistoricalRecords] = useAtom(historicalRecordsStora)
   const userInfo = useAtomValue(userInfoAtom)
+  const progress = useAtomValue(progressAtom)
+  const setUpgradeShow = useSetAtom(upgradeShowAtom)
   const [_, setChats] = useAtom(chatsAtom)
   const [loading, setLoading] = useState(true)
   const { modal } = App.useApp()
@@ -76,6 +79,8 @@ export const ProblemBox = (props: {
     setHistoricalRecords(data)
     setLoading(false)
   }
+
+
   useEffect(() => {
     // 同步用户远程记录
     initHistoricalRecords()
@@ -106,7 +111,6 @@ export const ProblemBox = (props: {
       <div className={styles['chat-list']}>
         {loading && <div className='w-[100%] h-[100%] flex justify-center items-center '>
           <Spin spinning={loading} >
-
           </Spin>
         </div>}
         {!loading && (historicalRecords as historical[]).map((item) => {
@@ -116,6 +120,12 @@ export const ProblemBox = (props: {
 
 
       <div className={styles['footer-box']}>
+        {!progress && <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
+          setUpgradeShow(true)
+        }}>
+          <RocketTwoTone style={{ fontSize: 20 }} />
+          <div>升级套餐</div>
+        </div>}
         <div className={styles['userInfo']} onClick={openUserInfo}>
           <Avatar size="large" icon={<UserOutlined />} />
           <div>个人信息</div>

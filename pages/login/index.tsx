@@ -25,7 +25,7 @@ const App: React.FC = () => {
     localStorage.setItem("token", res.data.token)
     Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
 
-    router.push('/')
+    router.replace("/")
     // setLoading(false)
 
   };
