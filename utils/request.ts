@@ -1,7 +1,6 @@
 import useSWR, { KeyedMutator } from 'swr';
 import { parseCookies } from './tool';
 import { message } from 'antd';
-import Cookies from 'js-cookie'
 import { user_token } from './getb-token';
 // 定义请求选项的类型
 interface RequestOptions {
