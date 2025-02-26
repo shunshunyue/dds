@@ -91,7 +91,7 @@ export const ProblemBox = (props: {
   return (
     <div className={styles['root']}>
       <div className={styles['header']}>
-        <div className={styles['logo-text']}>DSSSSSS</div>
+        <div className={styles['logo-text']}>DeepSeek Global</div>
         <Tooltip title="收起边栏">
           <div className={styles['retract-icon']} onClick={() => {
             if (props?.cloneCall) {
