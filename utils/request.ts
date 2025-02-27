@@ -1,7 +1,9 @@
 import useSWR, { KeyedMutator } from 'swr';
 import { parseCookies } from './tool';
 import { message } from 'antd';
+import Cookies from 'js-cookie'
 import { user_token } from './getb-token';
+
 // 定义请求选项的类型
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';  // 支持的 HTTP 方法
@@ -14,6 +16,7 @@ interface RequestOptions {
 
 // 定义 fetcher 函数的返回值类型
 type FetcherResponse<T> = T;
+
 
 
 
@@ -79,12 +82,11 @@ const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): 
 
 
   } else {
-    token = user_token;
+    token = user_token();
     url[0] !== '/' ? url = '/ds/' + url : url = '/ds' + url;
   }
   if (!!token) {
     defaultHeaders['Authorization'] = !!token ? `${token}` : '';
-
   }
   let finalUrl = url;
   let body: null | string = null;

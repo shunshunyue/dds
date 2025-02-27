@@ -16,7 +16,7 @@ export const GlobalC = () => {
     const userInfo = await useRequest<userInfoType>('/user/info', {
       method: "GET",
       data: {
-        token: user_token
+        token: user_token()
       }
     }, true);
     if (userInfo.data?.id) {
@@ -40,7 +40,7 @@ export const GlobalC = () => {
       const session = await useRequest<any>('/create-checkout-session', {
         method: "POST",
         data: {
-          token: user_token,
+          token: user_token(),
           amount: process.env.NEXT_PUBLIC_PAY_AMOUAT
         }
       }, true) as any;
