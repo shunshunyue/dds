@@ -6,6 +6,7 @@ export const config = {
   noTokenRequiredPaths: [
     "/login",
     "/register",
+    "/privacy",
   ], // 不需要 Token 认证的路径
   staticAsset: ['.png', "/_next/", "/static/", "/api", "/ds"]
 };

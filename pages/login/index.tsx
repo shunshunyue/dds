@@ -65,6 +65,7 @@ const App: React.FC = () => {
             </Button>
           </Form.Item>
         </Form>
+        <div className={styles['to-register']}>登录代表您同意 <Link className={styles['link']} href={'/privacy'}>隐私政策</Link> </div>
         <div className={styles['to-register']}>没有账号去，<Link className={styles['link']} href={'/register'}>注册</Link> </div>
       </div>
     </div>
