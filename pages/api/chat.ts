@@ -16,13 +16,16 @@ export default function handler(req: any, res: any) {
   const eventSource = new EventSourcePolyfill(url, {
     headers,
   });
-
   eventSource.onmessage = function (event) {
     res.write(`data: ${event.data}\n\n`);
     res.flush()
   };
 
-  eventSource.onerror = function () {
+  eventSource.onerror = function (err) {
+    if (err.status == 402) {
+      res.status(402).end(); // Method Not Allowed
+      eventSource.close();
+    }
     eventSource.close();
     res.end();
   };

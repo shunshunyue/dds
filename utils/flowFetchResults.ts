@@ -6,6 +6,7 @@ export async function fetchResults(
   onThinkingData: (data: any) => void,
   onTextData: (data: any) => void,
   onCompletion: () => void,
+  onUsagelimit: () => void,
 ) {
   try {
     changeChatcontroller()
@@ -19,9 +20,11 @@ export async function fetchResults(
         Authorization: localStorage.getItem("token") || '',
       }
     });
-
+    console.log(response);
+    if (response.status === 402) {
+      onUsagelimit()
+    }
     if (response.status !== 200) {
-      console.log(response);
       throw new Error("Error fetching results");
     }
     const reader: any = response.body?.getReader();

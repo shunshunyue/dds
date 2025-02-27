@@ -40,7 +40,14 @@ export const chatsAtom = atom<chatType>({
 
 
 
-export const saveChatMessage = async (message: userChatsType, chatStore: [chatType, SetAtom<[SetStateAction<chatType>], void>], historicalRecordsAtom: [any, SetAtom<[SetStateAction<historical[]>], void>], index: number) => {
+export const saveChatMessage = async (message: userChatsType,
+  chatStore: [chatType, SetAtom<[SetStateAction<chatType>], void>],
+  historicalRecordsAtom: [any, SetAtom<[SetStateAction<historical[]>], void>],
+  index: number,
+  setUpgradeShow: SetAtom<[SetStateAction<boolean>], void>
+
+
+) => {
   const { role, content } = message;
   const [chat, setChat] = chatStore;
   const [historicalRecords, setHistoricalRecords] = historicalRecordsAtom;
@@ -97,10 +104,18 @@ export const saveChatMessage = async (message: userChatsType, chatStore: [chatTy
     }
   });
 
-  await seveAssistantChatMessage(message, historicalRecordsAtom, chatStore, index, uuid)
+  await seveAssistantChatMessage(message, historicalRecordsAtom, chatStore, index, uuid, setUpgradeShow)
 };
 
-const seveAssistantChatMessage = async (message: userChatsType, historicalRecordsAtom: any, chatStore: [chatType, SetAtom<[SetStateAction<chatType>], void>], index: number, conversationsUUid: string) => {
+const seveAssistantChatMessage = async (message: userChatsType,
+  historicalRecordsAtom: any,
+  chatStore: [chatType, SetAtom<[SetStateAction<chatType>], void>],
+  index: number,
+  conversationsUUid: string,
+  setUpgradeShow: SetAtom<[SetStateAction<boolean>], void>
+
+
+) => {
   const [_, setChat] = chatStore;
   console.log("开始请求===========", conversationsUUid)
   const [_historicalRecords, setHistoricalRecords] = historicalRecordsAtom;
@@ -194,6 +209,9 @@ const seveAssistantChatMessage = async (message: userChatsType, historicalRecord
 
 
       // handle completion
+    },
+    () => {
+      setUpgradeShow(true)
     }
   )
 }

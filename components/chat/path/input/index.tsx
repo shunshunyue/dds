@@ -27,12 +27,7 @@ export const InputSubmit = () => {
 
   const handleSubmit = async () => {
     // 这里可以添加提交逻辑，例如获取输入内容并处理
-    //往
-    const QANum = chatss[0].message.filter((item) => item.role === 'user').length
-    if (QANum >= Number(process.env.NEXT_PUBLIC_NO_VIP_QANUM)) {
-      setUpgradeShow(true)
-      return
-    }
+
     setValue(''); // 清空输入框
 
     await saveChatMessage({
@@ -41,7 +36,9 @@ export const InputSubmit = () => {
     },
       chatss,
       historicalRecordsAtom,
-      (chatss[0].message.length))
+      (chatss[0].message.length),
+      setUpgradeShow
+    )
   };
 
   return (
