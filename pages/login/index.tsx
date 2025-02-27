@@ -20,7 +20,9 @@ const App: React.FC = () => {
       data: values,
     }, true)
     if (res.message !== 'Login successful!') {
-      return message.error('登录失败')
+      setLoading(false)
+      return message.error(`登录失败:${res.message}`)
+
     }
     localStorage.setItem("token", res.data.token)
     Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })

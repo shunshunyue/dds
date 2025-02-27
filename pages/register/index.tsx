@@ -20,7 +20,8 @@ const App: React.FC = () => {
       data: values,
     }, true)
     if (res.message !== 'User registered successfully!') {
-      return message.error('注册失败')
+      setLoading(false)
+      return message.error(`注册失败:${res.message}`)
     }
     message.success('注册成功')
     localStorage.setItem("token", res.data.token)
