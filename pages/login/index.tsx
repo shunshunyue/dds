@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie'
 import { useRouter } from 'next/router';
-
+import { signIn } from "next-auth/react";
 const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false)
   const router = useRouter()
@@ -31,6 +31,9 @@ const App: React.FC = () => {
     // setLoading(false)
 
   };
+  const gLogin = () => {
+    signIn("google", { callbackUrl: "/loginTest" })
+  }
 
   return (
     <div className={styles['root']} >
@@ -65,6 +68,7 @@ const App: React.FC = () => {
             </Button>
           </Form.Item>
         </Form>
+        <Button onClick={gLogin}> 谷歌登录</Button>
         <div className={styles['to-register']}>登录代表您同意 <Link className={styles['link']} href={'/privacy'}>隐私政策</Link> </div>
         <div className={styles['to-register']}>没有账号去，<Link className={styles['link']} href={'/register'}>注册</Link> </div>
       </div>

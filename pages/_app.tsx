@@ -16,7 +16,7 @@ import NextHeade from "components/web-header";
 import { Provider } from 'jotai'
 import localforage from "localforage";
 import { GlobalC } from "components/global";
-
+import { SessionProvider } from "next-auth/react";
 
 interface LocaleInfo {
   antd: Locale;
@@ -96,12 +96,16 @@ function MyApp({ Component, pageProps }: AppProps) {
         },
       }}>
         <IntlProvider locale={locale?.reactIntl} messages={messages}>
-          <Provider>
-            <App>
-              <GlobalC />
-              <Component {...pageProps} />
-            </App>
-          </Provider>
+          <SessionProvider>
+
+            <Provider>
+              <App>
+                <GlobalC />
+                <Component {...pageProps} />
+              </App>
+            </Provider>
+          </SessionProvider>
+
         </IntlProvider>
       </ConfigProvider>
     </>
