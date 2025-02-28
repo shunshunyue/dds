@@ -17,6 +17,8 @@ import { Provider } from 'jotai'
 import localforage from "localforage";
 import { GlobalC } from "components/global";
 import { SessionProvider } from "next-auth/react";
+import { LoginModel } from "components/loginModel";
+import { store } from "store/login/login";
 
 interface LocaleInfo {
   antd: Locale;
@@ -97,9 +99,9 @@ function MyApp({ Component, pageProps }: AppProps) {
       }}>
         <IntlProvider locale={locale?.reactIntl} messages={messages}>
           <SessionProvider>
-
-            <Provider>
+            <Provider store={store}>
               <App>
+                <LoginModel />
                 <GlobalC />
                 <Component {...pageProps} />
               </App>

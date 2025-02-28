@@ -2,6 +2,7 @@ import useSWR, { KeyedMutator } from 'swr';
 import { parseCookies } from './tool';
 import { message } from 'antd';
 import { user_token } from './getb-token';
+import { loginShowAtom, store } from 'store/login/login';
 
 // 定义请求选项的类型
 interface RequestOptions {
@@ -45,7 +46,7 @@ export function buildURLWithParamsNo(url: string, params: any): string {
   return queryString ? `${url}?${queryString}` : url;
 }
 // 定义 fetcher 函数
-const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): Promise<FetcherResponse<T | { data: FetcherResponse<any>, headers: Headers }>> => {
+const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): Promise<any> => {
   const { method = 'GET', data, ctx, headers } = options || {};
   if (!url) {
     throw new Error('url is required');
@@ -109,8 +110,14 @@ const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): 
     body,
   });
 
+
+
   const resHeaders = response.headers;
   const contentType = resHeaders.get('Content-Type');
+  if (response.status === 401) {
+    store.set(loginShowAtom, true); // 值递增
+    return new Error("Error fetching results")
+  }
   if (!contentType?.includes("application/json")) {
     return { data: response, headers: resHeaders };
   } else {

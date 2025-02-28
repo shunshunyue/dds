@@ -53,58 +53,60 @@ export const saveChatMessage = async (message: userChatsType,
   const [historicalRecords, setHistoricalRecords] = historicalRecordsAtom;
 
   let uuid = chat.conversationsUUid
+  try {
+    if (!chat.conversationsUUid) {
+      const res = await useRequest<{
+        uuid: string
+      }>('/conversation', {
+        method: 'POST',
+        data: {
+          title: '新对话',
+        }
+      }, true)
 
-  if (!chat.conversationsUUid) {
-    const res = await useRequest<{
-      uuid: string
-    }>('/conversation', {
-      method: 'POST',
-      data: {
-        title: '新对话',
-      }
-    }, true)
+      uuid = res.data.uuid
+      setHistoricalRecords([
+        {
+          id: uuid,
+          lable: '新对话'
+        },
+        ...historicalRecords
+      ])
+      Router.push(`/chat/${uuid}`)
+    }
 
-    uuid = res.data.uuid
-    setHistoricalRecords([
-      {
-        id: uuid,
-        lable: '新对话'
+    const chatMessage = {
+      role,
+      content,
+      id: uuidv4(),
+    }
+    const assistantMessage: assistantChatsType = {
+      role: "assistant",
+      content: {
+        thinking: '',
+        text: '',
       },
-      ...historicalRecords
-    ])
-    Router.push(`/chat/${uuid}`)
-
-  }
-
-  const chatMessage = {
-    role,
-    content,
-    id: uuidv4(),
-  }
-  const assistantMessage: assistantChatsType = {
-    role: "assistant",
-    content: {
-      thinking: '',
-      text: '',
-    },
-    isloading: true,
-
-    id: uuidv4(),
-  }
-  setChat((currentChats) => {
-    //存储
-    if (currentChats.conversationsUUid) {
-      localforage.setItem(chatConfig.ChatStoragePrefix + currentChats.conversationsUUid, currentChats)
-    }
-    return {
-      ...currentChats,
       isloading: true,
-      conversationsUUid: uuid,
-      message: [...currentChats.message, chatMessage, assistantMessage],
-    }
-  });
 
-  await seveAssistantChatMessage(message, historicalRecordsAtom, chatStore, index, uuid, setUpgradeShow)
+      id: uuidv4(),
+    }
+    setChat((currentChats) => {
+      //存储
+      if (currentChats.conversationsUUid) {
+        localforage.setItem(chatConfig.ChatStoragePrefix + currentChats.conversationsUUid, currentChats)
+      }
+      return {
+        ...currentChats,
+        isloading: true,
+        conversationsUUid: uuid,
+        message: [...currentChats.message, chatMessage, assistantMessage],
+      }
+    });
+    await seveAssistantChatMessage(message, historicalRecordsAtom, chatStore, index, uuid, setUpgradeShow)
+  } catch (e) {
+    console.log(e)
+  }
+
 };
 
 const seveAssistantChatMessage = async (message: userChatsType,

@@ -70,21 +70,31 @@ export const ProblemBox = (props: {
     const res = await useRequest('/conversations', {
       method: 'GET',
     }, true) as any
-    const data = res.data.map((item) => {
-      return {
-        lable: item.title,
-        id: item.conversation_uuid,
-        created_at: item.created_at,
-      }
-    })
-    setHistoricalRecords(data)
-    setLoading(false)
+    if (Array.isArray(res.data) && res.data.length === 0) {
+      const data = (res.data || [])?.map((item) => {
+        return {
+          lable: item.title,
+          id: item.conversation_uuid,
+          created_at: item.created_at,
+        }
+      })
+      setHistoricalRecords(data || [])
+      setLoading(false)
+    } else {
+      setLoading(false)
+    }
+
   }
 
 
   useEffect(() => {
     // 同步用户远程记录
-    initHistoricalRecords()
+    if (!!userInfo?.id) {
+      initHistoricalRecords()
+    } else {
+      setLoading(false)
+
+    }
   }, [])
 
 
@@ -117,20 +127,19 @@ export const ProblemBox = (props: {
         {!loading && (historicalRecords as historical[]).map((item) => {
           return <ChatItem key={item.id} {...item} />
         })}
+
       </div>
-
-
       <div className={styles['footer-box']}>
-        {!progress && <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
+        {(!progress && !!userInfo?.id) && <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
           setUpgradeShow(true)
         }}>
           <RocketTwoTone style={{ fontSize: 20 }} />
           <div>升级套餐</div>
         </div>}
-        <div className={styles['userInfo']} onClick={openUserInfo}>
+        {!!userInfo?.id && <div className={styles['userInfo']} onClick={openUserInfo}>
           <Avatar size="large" icon={<UserOutlined />} />
           <div>个人信息</div>
-        </div>
+        </div>}
       </div>
     </div>
   )
