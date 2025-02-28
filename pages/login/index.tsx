@@ -36,7 +36,6 @@ const App: React.FC = () => {
           token: res.data.token
         }
       }, true);
-      console.log("userInfo========", userInfo)
       if (userInfo.data?.id) {
         setUserInfo(userInfo.data)
       }
