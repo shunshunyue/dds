@@ -99,6 +99,7 @@ const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): 
   const response = await fetch(finalUrl, {
     method,
     credentials: 'include',
+    cache: "no-cache",
     headers: {
       'Content-Type': 'application/json',
       Platform: '1',

@@ -6,9 +6,12 @@ import Link from 'next/link';
 import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie'
 import { useRouter } from 'next/router';
+import { userInfoAtom, userInfoType } from 'store/user/user';
+import { useSetAtom } from 'jotai';
 // import { signIn } from "next-auth/react";
 const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false)
+  const setUserInfo = useSetAtom(userInfoAtom)
   const router = useRouter()
 
   const onFinish = async (values: any) => {
@@ -27,6 +30,16 @@ const App: React.FC = () => {
       }
       localStorage.setItem("token", res.data.token)
       Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
+      const userInfo = await useRequest<userInfoType>('/user/info', {
+        method: "GET",
+        data: {
+          token: res.data.token
+        }
+      }, true);
+      console.log("userInfo========", userInfo)
+      if (userInfo.data?.id) {
+        setUserInfo(userInfo.data)
+      }
       router.push("/")
     } catch (err) {
       console.log("err=========", err)

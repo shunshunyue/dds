@@ -6,9 +6,13 @@ import Link from 'next/link';
 import { useRequest } from 'utils/request';
 import { useRouter } from 'next/router';
 import Cookie from 'js-cookie'
+import { userInfoAtom, userInfoType } from 'store/user/user';
+import { useSetAtom } from 'jotai';
 
 const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false)
+  const setUserInfo = useSetAtom(userInfoAtom)
+
   const router = useRouter()
 
   const onFinish = async (values: any) => {
@@ -26,6 +30,15 @@ const App: React.FC = () => {
     message.success('注册成功')
     localStorage.setItem("token", res.data.token)
     Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
+    const userInfo = await useRequest<userInfoType>('/user/info', {
+      method: "GET",
+      data: {
+        token: res.data.token
+      }
+    }, true);
+    if (userInfo.data?.id) {
+      setUserInfo(userInfo.data)
+    }
     router.replace("/")
   };
 

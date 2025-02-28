@@ -24,7 +24,8 @@ export const GlobalC = () => {
     }
   }
   useEffect(() => {
-    if (!userInfo?.id) {
+    console.log("userInfo========", user_token())
+    if (!userInfo?.id && !!user_token()) {
       getUserInfo()
 
     }
