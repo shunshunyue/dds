@@ -28,11 +28,12 @@ export const authOptions = {
         })
       })
       const user = await res.json()
+
       params.user.token = user.data.token
       return true
     },
     async jwt({ token, user }) {
-      if (user?.ass) {
+      if (user?.token) {
         token.token = user.token;
       }
       return token;
