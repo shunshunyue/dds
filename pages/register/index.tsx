@@ -25,7 +25,7 @@ const App: React.FC = () => {
     }
     message.success('注册成功')
     localStorage.setItem("token", res.data.token)
-    Cookie.set("sbt_token", res.data.token, { sameSite: 'None', Secure: true })
+    Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
     router.replace("/")
   };
 

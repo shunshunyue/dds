@@ -12,23 +12,27 @@ const App: React.FC = () => {
   const router = useRouter()
 
   const onFinish = async (values: any) => {
-    setLoading(true)
-    const res = await useRequest<{
-      token: string
-    }>('/user/login', {
-      method: 'POST',
-      data: values,
-    }, true)
-    if (res.message !== 'Login successful!') {
-      setLoading(false)
-      return message.error(`登录失败:${res.message}`)
+    try {
+      setLoading(true)
+      const res = await useRequest<{
+        token: string
+      }>('/user/login', {
+        method: 'POST',
+        data: values,
+      }, true)
+      if (res.message !== 'Login successful!') {
+        setLoading(false)
+        return message.error(`登录失败:${res.message}`)
 
+      }
+      localStorage.setItem("token", res.data.token)
+      Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
+      router.push("/")
+    } catch (err) {
+      console.log("err=========", err)
     }
-    localStorage.setItem("token", res.data.token)
-    Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
 
-    router.replace("/")
-    // setLoading(false)
+
 
   };
   const gLogin = () => {
@@ -68,7 +72,7 @@ const App: React.FC = () => {
             </Button>
           </Form.Item>
         </Form>
-        <Button onClick={gLogin}> 谷歌登录</Button>
+        {/* <Button onClick={gLogin}> 谷歌登录</Button> */}
         <div className={styles['to-register']}>登录代表您同意 <Link className={styles['link']} href={'/privacy'}>隐私政策</Link> </div>
         <div className={styles['to-register']}>没有账号去，<Link className={styles['link']} href={'/register'}>注册</Link> </div>
       </div>

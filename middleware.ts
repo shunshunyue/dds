@@ -9,7 +9,7 @@ export const config = {
     "/privacy",
     "/loginTest",
   ], // 不需要 Token 认证的路径
-  staticAsset: ['.png', "/_next/", "/static/", "/api", "/ds"]
+  staticAsset: ['.png', "/_next/", "/static/", "/api", "/ds", '/favicon.ico']
 };
 
 export default function middleware(request: NextRequest) {
@@ -20,7 +20,6 @@ export default function middleware(request: NextRequest) {
   if (isStaticAsset(pathname)) {
     return NextResponse.next();
   }
-
   // 如果有 token 并且访问的是 /login 或 /register，重定向到 /
   if (sbt_token && (pathname === '/login' || pathname === '/register')) {
     return NextResponse.redirect(new URL(getUrl(`/`), request.url));
@@ -56,7 +55,9 @@ function handleAuthentication(request: NextRequest): NextResponse {
 
   // 如果没有 token，重定向到登录页
   if (!sbt_token) {
-    return NextResponse.redirect(new URL(getUrl(`/login`), request.url));
+    const response = NextResponse.redirect(new URL(getUrl(`/login`), request.url));
+    response.headers.set('x-middleware-cache', 'no-cache')
+    return response
   }
 
   // 如果有 token，继续处理请求
