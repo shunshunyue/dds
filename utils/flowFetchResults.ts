@@ -1,5 +1,4 @@
 import { changeChatcontroller, Chatcontroller } from 'store/chat/chat';
-import { loginShowAtom, store } from 'store/login/login';
 export async function fetchResults(
   messages: string,
   uuid: string,

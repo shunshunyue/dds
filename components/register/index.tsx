@@ -2,16 +2,12 @@ import React, { useState } from 'react';
 import styles from './index.module.less';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message } from 'antd';
-import Link from 'next/link';
 import { useRequest } from 'utils/request';
 import { useRouter } from 'next/router';
 import Cookie from 'js-cookie'
-import { userInfoAtom, userInfoType } from 'store/user/user';
-import { useSetAtom } from 'jotai';
 
 const Register: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false)
-  const setUserInfo = useSetAtom(userInfoAtom)
 
   const router = useRouter()
 

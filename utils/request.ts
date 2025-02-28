@@ -14,8 +14,6 @@ interface RequestOptions {
   type?: "bn" | 'sbt' | 'eqms'
 }
 
-// 定义 fetcher 函数的返回值类型
-type FetcherResponse<T> = T;
 
 
 
@@ -46,7 +44,7 @@ export function buildURLWithParamsNo(url: string, params: any): string {
   return queryString ? `${url}?${queryString}` : url;
 }
 // 定义 fetcher 函数
-const fetcher = async <T>([url, options]: [string, RequestOptions?, boolean?]): Promise<any> => {
+const fetcher = async ([url, options]: [string, RequestOptions?, boolean?]): Promise<any> => {
   const { method = 'GET', data, ctx, headers } = options || {};
   if (!url) {
     throw new Error('url is required');
