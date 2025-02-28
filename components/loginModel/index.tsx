@@ -23,7 +23,9 @@ export const LoginModel = () => {
     <div className="flex justify-center items-center" style={{ marginBottom: 20 }}>
       <Button loading={loginLoading} onClick={gLogin} style={{ height: 52, width: 320 }} icon={<img src="/google-logo-NePEveMl.svg"></img>}   >Continue with Google</Button>
     </div>
-    <div style={{ textAlign: "right" }}>登录代表您同意 <span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }}><Link href={'/privacy'}>  隐私政策</Link></span>  </div>
+    <div style={{ textAlign: "right" }}>登录代表您同意 <span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }}><Link onClick={() => {
+      setLoginShow(false)
+    }} href={'/privacy'}>  隐私政策</Link></span>  </div>
     {model == 'login' && <div style={{ textAlign: "right" }}>没有账号去，<span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }} onClick={() => {
       setModel("register")
     }} >注册</span> </div>}
