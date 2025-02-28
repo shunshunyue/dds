@@ -28,7 +28,6 @@ export const authOptions = {
         })
       })
       const user = await res.json()
-
       params.user.token = user.data.token
       return true
     },
