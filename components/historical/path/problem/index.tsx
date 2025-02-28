@@ -12,6 +12,7 @@ import localforage from 'localforage'
 import { useEffect, useState } from 'react'
 import { useRequest } from 'utils/request'
 import { upgradeShowAtom } from 'store/upgrade/upgrade'
+import useTranslation from 'utils/useTranslation'
 
 
 export const ProblemBox = (props: {
@@ -27,6 +28,7 @@ export const ProblemBox = (props: {
   const [loading, setLoading] = useState(true)
   const { modal } = App.useApp()
   const router = useRouter()
+  const { t } = useTranslation()
   const addChat = () => {
     Chatcontroller.abort()
     setTimeout(() => {
@@ -43,16 +45,16 @@ export const ProblemBox = (props: {
     openDetailMode({
       type: 'info',
       modal,
-      title: '个人信息',
+      title: t('个人信息'),
       column: 1,
       noFooter: true,
       descriptions: [
         {
           title: ' ',
           items: [
-            { label: '邮箱', content: userInfo?.email },
-            { label: '手机号', content: userInfo?.mobile },
-            { label: '有效期', content: !!userInfo?.valid_date ? userInfo?.valid_date : '-' },
+            { label: t('邮箱'), content: userInfo?.email },
+            { label: t('手机号'), content: userInfo?.mobile },
+            { label: t('有效期'), content: !!userInfo?.valid_date ? userInfo?.valid_date : '-' },
           ]
         },
 
@@ -102,7 +104,7 @@ export const ProblemBox = (props: {
     <div className={styles['root']}>
       <div className={styles['header']}>
         <div className={styles['logo-text']}>DeepSeek Global</div>
-        <Tooltip title="收起边栏">
+        <Tooltip title={t("收起边栏")}>
           <div className={styles['retract-icon']} onClick={() => {
             if (props?.cloneCall) {
               props?.cloneCall()
@@ -116,7 +118,7 @@ export const ProblemBox = (props: {
       </div>
       <div style={{ margin: ' 0 2px 0 14px' }}>
         <Button onClick={addChat} className={styles['add-chat-button']} type="primary" icon={<CommentOutlined style={{ fontSize: 22 }} />}>
-          开启新对话
+          {t("开启新对话")}
         </Button>
       </div>
       <div className={styles['chat-list']}>
@@ -134,11 +136,11 @@ export const ProblemBox = (props: {
           setUpgradeShow(true)
         }}>
           <RocketTwoTone style={{ fontSize: 20 }} />
-          <div>升级套餐</div>
+          <div>{t("升级套餐")}</div>
         </div>}
         {!!userInfo?.id && <div className={styles['userInfo']} onClick={openUserInfo}>
           <Avatar size="large" icon={<UserOutlined />} />
-          <div>个人信息</div>
+          <div>{t("个人信息")}</div>
         </div>}
       </div>
     </div>
@@ -152,12 +154,14 @@ const ChatItem = (props: historical) => {
   const munuID = router.query.id as string
   const isSelect = munuID === id
   const [_, setChats] = useAtom(chatsAtom)
+  const { t } = useTranslation()
+
   const items: MenuProps['items'] = [
     {
       key: '1',
       label: (
         <a>
-          删除
+          {t("删除")}
         </a>
       ),
       onClick: async () => {

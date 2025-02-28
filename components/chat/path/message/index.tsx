@@ -4,6 +4,7 @@ import { assistantChatsType, chatsAtom, userChatsType } from 'store/chat/chat'
 import { Avatar, Collapse, Spin } from 'antd'
 import { DownOutlined, LoadingOutlined, UserOutlined } from '@ant-design/icons'
 import { MarkdownR } from 'components/Markdown-R'
+import useTranslation from 'utils/useTranslation'
 export const Message = () => {
   const chats = useAtomValue(chatsAtom)
 
@@ -35,6 +36,7 @@ const UserM = (peops: userChatsType) => {
 
 const ChatM = (props: assistantChatsType) => {
   const { content, isloading } = props
+  const { t } = useTranslation()
 
   return <div className={styles['ChatM']}>
     <div className={styles['avatar']}>  <Avatar size="large" icon={<UserOutlined />} /></div>
@@ -50,7 +52,7 @@ const ChatM = (props: assistantChatsType) => {
             items={[
               {
                 key: '1',
-                label: '深度思考',
+                label: t('深度思考'),
                 children: <div className={styles['text-box']}><MarkdownR>{content.thinking}</MarkdownR></div>,
               },
             ]}

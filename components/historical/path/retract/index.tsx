@@ -7,12 +7,14 @@ import { Chatcontroller, chatsAtom } from "store/chat/chat"
 import { useRouter } from "next/router"
 import { userInfoAtom } from "store/user/user"
 import { openDetailMode } from "components/detail-mode-api"
+import useTranslation from "utils/useTranslation"
 export const Retract = () => {
   const setSidebarIsExpand = useSetAtom(sidebarIsExpandAtom)
   const [_, setChats] = useAtom(chatsAtom)
   const userInfo = useAtomValue(userInfoAtom)
   const { modal } = App.useApp()
   const router = useRouter()
+  const { t } = useTranslation()
 
   const addChat = () => {
     Chatcontroller.abort()
@@ -31,16 +33,16 @@ export const Retract = () => {
     openDetailMode({
       type: 'info',
       modal,
-      title: '个人信息',
+      title: t('个人信息'),
       column: 1,
       noFooter: true,
       descriptions: [
         {
           title: ' ',
           items: [
-            { label: '邮箱', content: userInfo?.email },
-            { label: '手机号', content: userInfo?.mobile },
-            { label: '有效期', content: !!userInfo?.valid_date ? userInfo?.valid_date : '-' },
+            { label: t('邮箱'), content: userInfo?.email },
+            { label: t('手机号'), content: userInfo?.mobile },
+            { label: t('有效期'), content: !!userInfo?.valid_date ? userInfo?.valid_date : '-' },
 
           ]
         },
@@ -54,20 +56,20 @@ export const Retract = () => {
 
 
   return <div className={styles['root']}>
-    <Tooltip title="收起边栏">
+    <Tooltip title={t("收起边栏")}>
       <div className={styles['retract-icon']} onClick={() => {
         setSidebarIsExpand(true)
       }} >
         <MenuUnfoldOutlined style={{ fontSize: 24, color: '#8b8b8b' }} /></div>
     </Tooltip>
-    <Tooltip title="开始新会话">
+    <Tooltip title={t("开启新对话")}>
       <div className={styles['retract-icon']} onClick={() => {
         addChat()
       }} >
         <CommentOutlined style={{ fontSize: 24, color: '#8b8b8b' }} />
       </div>
     </Tooltip>
-    <Tooltip title="个人信息">
+    <Tooltip title={t("个人信息")}>
       <div style={{ marginTop: 'auto' }} className={styles['retract-icon']} onClick={() => {
         openUserInfo()
       }} >

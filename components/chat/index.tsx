@@ -10,11 +10,14 @@ import { useRouter } from 'next/router'
 import localforage from 'localforage'
 import { useRequest } from 'utils/request'
 import { v4 as uuidv4 } from 'uuid';
+import useTranslation from 'utils/useTranslation'
 export const Chat = () => {
   const [chats, setChats] = useAtom(chatsAtom)
   const [loading, setLoading] = useState(true)
   const chatEndRef = useRef<HTMLDivElement>(null);
   const router = useRouter()
+  const { t } = useTranslation()
+
   const munuID = router.query.id as string
   useEffect(() => {
     if (chatEndRef.current) {
@@ -121,7 +124,7 @@ export const Chat = () => {
 
       {!!chats.message.length && <div className={styles['add-chat']}>
         <Button onClick={addChat} className={styles['add-chat-button']} type="primary" icon={<CommentOutlined style={{ fontSize: 22 }} />}>
-          开启新对话
+          {t("开启新对话")}
         </Button>
       </div>}
       <div className={styles['chat-input']}>
@@ -137,10 +140,11 @@ export const Chat = () => {
 }
 
 const NoMessage = () => {
+  const { t } = useTranslation()
 
   return <div className={styles['NoMessage']}>
-    <div className={styles['title1']}>我是 DeepSeek，很高兴见到你！</div>
-    <div className={styles['title2']}>我可以帮你写代码、读文件、写作各种创意内容，请把你的任务交给我吧~
+    <div className={styles['title1']}>{t("我是 DeepSeek，很高兴见到你！")}</div>
+    <div className={styles['title2']}>{t("我可以帮你写代码、读文件、写作各种创意内容，请把你的任务交给我吧~")}
     </div>
   </div>
 }

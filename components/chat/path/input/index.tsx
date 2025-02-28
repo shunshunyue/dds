@@ -6,6 +6,7 @@ import { chatsAtom, saveChatMessage } from 'store/chat/chat';
 import { useAtom, useSetAtom } from 'jotai';
 import { historicalRecordsStora } from 'store/menu/menuStore';
 import { upgradeShowAtom } from 'store/upgrade/upgrade';
+import useTranslation from 'utils/useTranslation';
 
 const { TextArea } = Input;
 
@@ -15,6 +16,7 @@ export const InputSubmit = () => {
   const historicalRecordsAtom: any = useAtom(historicalRecordsStora)
   const setUpgradeShow = useSetAtom(upgradeShowAtom)
 
+  const { t } = useTranslation()
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -49,7 +51,7 @@ export const InputSubmit = () => {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             className={styles['TextArea']}
-            placeholder="给他发消息"
+            placeholder={t("给他发消息")}
             autoSize={{ minRows: 3, maxRows: 10 }}
             onKeyDown={handleKeyDown} // 监听键盘事件
           />
@@ -60,7 +62,7 @@ export const InputSubmit = () => {
           </Button>
         </div>
       </div>
-      <div className={styles['help']}>内容由 AI 生成，请仔细甄别</div>
+      <div className={styles['help']}></div>
     </div>
   );
 };

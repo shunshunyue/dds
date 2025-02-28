@@ -17,7 +17,7 @@ export const useGetLanguage = (): "en" | "cn" => {
     return lang;
   }
 
-  return "cn";
+  return "en";
 };
 // 服务端
 export function getLanguageFromCookies(ctx: NextPageContext): "en" | "cn" {
