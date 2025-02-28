@@ -70,7 +70,7 @@ export const ProblemBox = (props: {
     const res = await useRequest('/conversations', {
       method: 'GET',
     }, true) as any
-    if (Array.isArray(res.data) && res.data.length === 0) {
+    if (Array.isArray(res.data) && res.data.length != 0) {
       const data = (res.data || [])?.map((item) => {
         return {
           lable: item.title,
@@ -95,7 +95,7 @@ export const ProblemBox = (props: {
       setLoading(false)
 
     }
-  }, [])
+  }, [userInfo?.id])
 
 
   return (
