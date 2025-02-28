@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie'
 import { useRouter } from 'next/router';
-import { signIn } from "next-auth/react";
+// import { signIn } from "next-auth/react";
 const App: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false)
   const router = useRouter()
@@ -35,9 +35,9 @@ const App: React.FC = () => {
 
 
   };
-  const gLogin = () => {
-    signIn("google", { callbackUrl: "/loginTest" })
-  }
+  // const gLogin = () => {
+  //   signIn("google", { callbackUrl: "/loginTest" })
+  // }
 
   return (
     <div className={styles['root']} >
