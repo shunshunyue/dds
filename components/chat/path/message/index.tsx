@@ -43,7 +43,7 @@ const ChatM = (props: assistantChatsType) => {
     <div className={styles['answer']}>
       {isloading ? <div className={styles['loading']}><Spin indicator={<LoadingOutlined spin />} /></div> :
         <>
-          <Collapse
+          {!!content.thinking && <Collapse
             rootClassName={styles['Collapse']}
             bordered={false}
             defaultActiveKey={['1']}
@@ -56,7 +56,8 @@ const ChatM = (props: assistantChatsType) => {
                 children: <div className={styles['text-box']}><MarkdownR>{content.thinking}</MarkdownR></div>,
               },
             ]}
-          />
+          />}
+
           <div className={styles['text']}>
             <MarkdownR>{content.text}</MarkdownR>
           </div>

@@ -2,17 +2,18 @@ import { changeChatcontroller, Chatcontroller } from 'store/chat/chat';
 export async function fetchResults(
   messages: string,
   uuid: string,
-
   onThinkingData: (data: any) => void,
   onTextData: (data: any) => void,
   onCompletion: () => void,
   onUsagelimit: () => void,
+  has_deep_think?: '1' | '0',
+
 ) {
   try {
     changeChatcontroller()
     const query = encodeURIComponent(messages);
     const apiUrl = "/api/chat";
-    const response = await fetch(`${apiUrl}?message=${query}&conversation_uuid=${uuid}`, {
+    const response = await fetch(`${apiUrl}?message=${query}&conversation_uuid=${uuid}&has_deep_think=${has_deep_think || '0'}`, {
       method: `GET`,
       signal: Chatcontroller.signal,
       headers: {

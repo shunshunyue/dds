@@ -26,7 +26,7 @@ export type assistantChatsType = {
 export type messageType = (userChatsType | assistantChatsType)[]
 export type chatType = {
   isloading: boolean,
-
+  has_deep_think?: '1' | '0'
   message: (userChatsType | assistantChatsType)[],
   conversationsUUid: string,
 }
@@ -34,8 +34,8 @@ export type chatType = {
 export const chatsAtom = atom<chatType>({
   message: [],
   isloading: false,
-
   conversationsUUid: "",
+  has_deep_think: '0'
 })
 
 
@@ -118,8 +118,8 @@ const seveAssistantChatMessage = async (message: userChatsType,
 
 
 ) => {
-  const [_, setChat] = chatStore;
-  console.log("开始请求===========", conversationsUUid)
+  const [chat, setChat] = chatStore;
+  console.log("开始请求===========", chat)
   const [_historicalRecords, setHistoricalRecords] = historicalRecordsAtom;
   await fetchResults(
     message.content,
@@ -208,13 +208,12 @@ const seveAssistantChatMessage = async (message: userChatsType,
 
         return data
       });
-
-
       // handle completion
     },
     () => {
       setUpgradeShow(true)
-    }
+    },
+    chat.has_deep_think,
   )
 }
 // feach 停止信号
