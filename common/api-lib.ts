@@ -16,7 +16,9 @@ export const useGetLanguage = (): "en" | "cn" => {
   if (lang === "en" || lang === "cn") {
     return lang;
   }
-
+  if (navigator.language === 'zh-CN') {
+    return 'cn'
+  }
   return "en";
 };
 // 服务端
