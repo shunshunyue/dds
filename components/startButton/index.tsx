@@ -1,14 +1,21 @@
 import { DoubleRightOutlined } from "@ant-design/icons"
-import { Button, Tooltip } from "antd"
+import { Button } from "antd"
 import { useRouter } from "next/router";
+import styles from './startButton.module.less';
 
 export const StartButton = () => {
   const router = useRouter();
 
-  return <Tooltip title="Start Your Free Trial">
-    <Button onClick={() => {
-      router.push("/")
-    }} type="primary" style={{ marginLeft: 10 }} size="large" shape="circle" icon={<DoubleRightOutlined />} />
-  </Tooltip>
-
+  return (
+    <Button
+      onClick={() => {
+        router.push("/")
+      }}
+      className={styles.startButton}
+      size="large"
+    >
+      <span className={styles.buttonText}>Start Your Free Trial</span>
+      <DoubleRightOutlined className={styles.icon} />
+    </Button>
+  )
 }

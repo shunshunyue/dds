@@ -1,33 +1,257 @@
 .container {
-  width: 80%;
+  max-width: 1200px;
   margin: 0 auto;
-  font-size: 18px;
-  line-height: 1.6;
-  color: #333;
+  padding: 2rem;
+  background: #fff;
 }
 
-h1 {
+.heroSection {
+  position: relative;
   text-align: center;
-  margin-bottom: 20px;
-  font-size: 2.5em;
-  color: #4d6bfe;
+  padding: 6rem 2rem;
+  margin: -2rem -2rem 4rem;
+  overflow: hidden;
+
+  .gradientBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(43, 88, 118, 0.1) 0%, rgba(78, 67, 118, 0.1) 100%);
+    z-index: 1;
+  }
+
+  h1 {
+    position: relative;
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(120deg, #2b5876, #4e4376);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    z-index: 2;
+
+    @media (max-width: 768px) {
+      font-size: 2.5rem;
+    }
+  }
 }
 
-h2 {
-  margin-top: 20px;
-  font-size: 1.8em;
-  color: #4d6bfe;
+.metadata {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+  z-index: 2;
+
+  span {
+    &:nth-child(2) {
+      color: #ddd;
+    }
+  }
 }
 
-p {
-  margin-bottom: 15px;
+.content {
+  position: relative;
+
+  section {
+    margin-bottom: 4rem;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #2b5876;
+    }
+
+    p {
+      color: #444;
+      line-height: 1.8;
+    }
+
+    ul,
+    ol {
+      margin: 1.5rem 0;
+      padding-left: 1.5rem;
+
+      li {
+        margin-bottom: 1rem;
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: -1.5rem;
+          top: 0.5rem;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #4e4376;
+        }
+      }
+    }
+  }
 }
 
-ul {
-  list-style-type: disc;
-  margin-left: 20px;
+.highlightBox {
+  background: #fff;
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  margin: 3rem 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  h3 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    color: #2b5876;
+  }
 }
 
-li {
-  margin-bottom: 10px;
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  .statNumber {
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(120deg, #2b5876, #4e4376);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .statLabel {
+    margin-top: 1rem;
+    color: #666;
+    font-size: 1.1rem;
+  }
+}
+
+.ctaSection {
+  position: relative;
+  border-radius: 20px;
+  padding: 4rem 2rem;
+  margin-top: 6rem;
+  overflow: hidden;
+
+  .ctaGradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg,
+        rgba(43, 88, 118, 0.99) 0%,
+        rgba(78, 67, 118, 0.99) 100%);
+  }
+}
+
+.ctaContent {
+  position: relative;
+  text-align: center;
+  color: #ffffff !important;
+  z-index: 2;
+
+  h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    color: #ffffff !important;
+
+
+  }
+
+  p {
+    font-size: 1.4rem;
+    margin-bottom: 2.5rem;
+    opacity: 1;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #ffffff !important;
+
+
+  }
+}
+
+.ctaButtons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .secondaryButton {
+    padding: 1rem 2.5rem;
+    border: 3px solid #ffffff;
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .heroSection {
+    padding: 4rem 1rem;
+  }
+
+  .ctaContent {
+    h2 {
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
+  }
 }
