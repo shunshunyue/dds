@@ -1,4 +1,4 @@
-import { Button, Modal } from "antd";
+import { Button, message, Modal } from "antd";
 import Login from "components/login";
 import Register from "components/register";
 import { useAtom } from "jotai";
@@ -6,6 +6,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { loginShowAtom } from "store/login/login";
+import { isInIframe } from "utils/ifInifarme";
 import useTranslation from "utils/useTranslation";
 
 export const LoginModel = () => {
@@ -16,6 +17,12 @@ export const LoginModel = () => {
   const router = useRouter()
 
   const gLogin = () => {
+    if (isInIframe()) {
+      message.warning(t("请在打开的新标签页登录后重新打开插件"));
+      window.parent.postMessage({ action: "open-new-tab", url: "'https://chat.deepseeskai.com/cj_login" }, "*");
+      return
+    }
+
     setLoginLoading(true);
     signIn("google", { callbackUrl: "/googleLogin" });
   };

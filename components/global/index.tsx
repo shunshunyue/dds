@@ -36,7 +36,7 @@ export const GlobalC = () => {
   const upgrade = async () => {
     if (isInIframe()) {
       message.warning(t("请在打开的新标签页购买后重新打开插件"))
-      window.parent.postMessage({ action: "open-new-tab", url: "" }, "*");
+      window.parent.postMessage({ action: "open-new-tab", url: "'https://chat.deepseeskai.com?trigger=ext_chrome_btm_upgrd" }, "*");
     } else {
       setLoading(true)
       const stripe = Stripe(process.env.NEXT_PUBLIC_PAY_PUBLIC_KEY); // 你的 Stripe 公钥
