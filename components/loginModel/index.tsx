@@ -19,7 +19,6 @@ export const LoginModel = () => {
     setLoginLoading(true);
     signIn("google", { callbackUrl: "/googleLogin" });
   };
-
   return (
     <Modal open={loginShow} footer={false} onCancel={(() => {
       setLoginShow(false);
