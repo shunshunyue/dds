@@ -23,7 +23,11 @@ export default {
   "立即购买": "Upgrade Now",
   "注册失败": "Registration Failed",
   "支付成功": "Payment Successful",
-
+  "使用 Google 登录": "Continue with Google",
+  "登录代表您同意": "By logging in, you agree to our",
+  "隐私政策": "Privacy Policy",
+  "没有账号去": "Don't have an account",
+  "已有账号去": "Already have an account",
   "登录": "Login",
   "登录失败": "Login Failed",
   "请输出您的密码": "Please enter your password",
@@ -32,10 +36,4 @@ export default {
   "注册": "Register",
   "注册成功": "Registration Successful",
   "取消支付": "Payment Cancelled"
-
-
-
-
-
-
 }
