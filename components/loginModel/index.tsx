@@ -3,7 +3,7 @@ import Login from "components/login";
 import Register from "components/register";
 import { useAtom } from "jotai";
 import { signIn } from "next-auth/react";
-import Link from "next/link";
+import { useRouter } from "next/router";
 import { useState } from "react";
 import { loginShowAtom } from "store/login/login";
 import useTranslation from "utils/useTranslation";
@@ -13,6 +13,7 @@ export const LoginModel = () => {
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginShow, setLoginShow] = useAtom(loginShowAtom);
   const { t } = useTranslation();
+  const router = useRouter()
 
   const gLogin = () => {
     setLoginLoading(true);
@@ -30,7 +31,9 @@ export const LoginModel = () => {
       </div>
       <div onClick={() => {
         setLoginShow(false);
-      }} style={{ textAlign: "right" }}>{t("登录代表您同意")} <span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }}><Link href={'/privacy'}>  {t("隐私政策")}</Link></span>  </div>
+      }} style={{ textAlign: "right" }}>{t("登录代表您同意")} <span onClick={() => {
+        router.push("/privacy");
+      }} style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }}> {t("隐私政策")}</span>  </div>
       {model == 'login' && <div style={{ textAlign: "right" }}>{t("没有账号去")}，<span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }} onClick={() => {
         setModel("register");
       }} >{t("注册")}</span> </div>}
