@@ -3,39 +3,39 @@ import styles from './index.module.less';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message } from 'antd';
 import { useRequest } from 'utils/request';
-import Cookie from 'js-cookie'
+import Cookie from 'js-cookie';
 import { useRouter } from 'next/router';
+import useTranslation from 'utils/useTranslation';
 
 const Login: React.FC = () => {
-  const [loading, setLoading] = useState<boolean>(false)
-  const router = useRouter()
+  const [loading, setLoading] = useState<boolean>(false);
+  const router = useRouter();
+  const { t } = useTranslation();
 
   const onFinish = async (values: any) => {
     try {
-      setLoading(true)
+      setLoading(true);
       const res = await useRequest<{
-        token: string
+        token: string;
       }>('/user/login', {
         method: 'POST',
         data: values,
-      }, true)
+      }, true);
       if (res.message !== 'Login successful!') {
-        setLoading(false)
-        return message.error(`登录失败:${res.message}`)
-
+        setLoading(false);
+        return message.error(`${t("登录失败")}:${res.message}`);
       }
-      localStorage.setItem("token", res.data.token)
-      Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true })
-      router.reload()
+      localStorage.setItem("token", res.data.token);
+      Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true });
+      router.reload();
     } catch (err) {
-      console.log("err=========", err)
+      console.log("err=========", err);
     }
   };
 
-
   return (
     <div className={styles['root']} >
-      <div className={styles['title']}>登录</div>
+      <div className={styles['title']}>{t("登录")}</div>
       <div className={styles['login-box']}>
         <Form
           name="login"
@@ -46,27 +46,26 @@ const Login: React.FC = () => {
           <Form.Item
             name="email"
             rules={[
-              { required: true, message: '请输入您的邮箱' },
-              { message: '请输入正确的邮箱', type: "email" }
+              { required: true, message: t('请输入您的邮箱') },
+              { message: t('请输入正确的邮箱'), type: "email" }
             ]}
           >
-            <Input prefix={<UserOutlined />} placeholder="请输入您的邮箱" />
+            <Input prefix={<UserOutlined />} placeholder={t("请输入您的邮箱")} />
           </Form.Item>
 
           <Form.Item
             name="password"
-            rules={[{ required: true, message: '请输出您的密码' }]}
+            rules={[{ required: true, message: t('请输出您的密码') }]}
           >
-            <Input prefix={<LockOutlined />} type="password" placeholder="请输出您的密码" />
+            <Input prefix={<LockOutlined />} type="password" placeholder={t("请输出您的密码")} />
           </Form.Item>
 
           <Form.Item>
             <Button loading={loading} block type="primary" htmlType="submit">
-              登录
+              {t("登录")}
             </Button>
           </Form.Item>
         </Form>
-
       </div>
     </div>
   );

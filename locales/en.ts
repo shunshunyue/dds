@@ -20,5 +20,22 @@ export default {
   "访问未来的 DeepSeek 模型": "Access to future DeepSeek Model",
   "无限制使用": "Unlimited Usage",
   "更稳定": "More Stable",
-  "立即购买": "Upgrade Now"
+  "立即购买": "Upgrade Now",
+  "注册失败": "Registration Failed",
+  "支付成功": "Payment Successful",
+
+  "登录": "Login",
+  "登录失败": "Login Failed",
+  "请输出您的密码": "Please enter your password",
+  "请输入正确的邮箱": "Please enter a valid email",
+  "请输入您的邮箱": "Please enter your email",
+  "注册": "Register",
+  "注册成功": "Registration Successful",
+  "取消支付": "Payment Cancelled"
+
+
+
+
+
+
 }
