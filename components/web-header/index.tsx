@@ -16,6 +16,8 @@ const NextHeade = (props: { title?: string; linkIcon?: string }) => {
         {/* <link rel="icon" sizes="any" href={props?.linkIcon || Icon?.src}></link> */}
         <script src="https://js.stripe.com/v3/"></script>
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-R4EJBMHN3C"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16907247710">
+        </script>
         <script src="/ga.js">
         </script>
         <meta name="description" content="DeepSeek Global – AI-powered assistant for coding, content creation, file analysis, and long-context conversations. Upload documents, generate insights, and get expert-level support in AI and NLP. | DeepSeek Global – AI驱动的智能助手，支持编程开发、内容创作、文件解析及长文本对话。提供高效精准的AI支持，助您提升工作效率。" />
