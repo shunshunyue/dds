@@ -6,6 +6,19 @@ import { Header } from 'components/h2-header';
 import { useRouter } from 'next/router';
 import { upgradeShowAtom } from 'store/upgrade/upgrade';
 import { useSetAtom } from 'jotai';
+import { NextPageContext } from 'next';
+import { getLanguageFromCookies } from 'common/api-lib';
+
+export const getServerSideProps = async (context: NextPageContext) => {
+  const lang = getLanguageFromCookies(context);
+  return {
+    props: {
+      lang,
+    },
+  };
+};
+
+
 const HomePage = () => {
   const setUpgradeShow = useSetAtom(upgradeShowAtom)
   const router = useRouter()

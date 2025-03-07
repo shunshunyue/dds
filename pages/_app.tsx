@@ -9,8 +9,8 @@ import zhCN from "antd/lib/locale/zh_CN";
 import { Locale } from "antd/es/locale";
 import { getLanguageFromCookies, useGetLanguage } from "common/api-lib";
 import { NextPageContext } from "next";
-import { useEffect, useState } from "react";
-import { App, Spin, ConfigProvider } from "antd";
+import { useEffect } from "react";
+import { App, ConfigProvider } from "antd";
 import '../style/fonts/iconfont/iconfont.css'
 import NextHeade from "components/web-header";
 import { Provider } from 'jotai'
@@ -32,7 +32,7 @@ const langToLocaleMap = {
     reactIntl: "en-US",
     urlSuffix: "-en",
   },
-  cn: {
+  'zh-CN': {
     antd: zhCN,
     reactIntl: "zh-CN",
     urlSuffix: "-cn",
@@ -48,7 +48,7 @@ function langToLocale(lang: string): LocaleInfo {
 export const getServerSideProps = async (context: NextPageContext) => {
   const lang = getLanguageFromCookies(context);
 
-
+  console.log("wwwww====", lang)
   return {
     props: {
       lang,
@@ -57,10 +57,10 @@ export const getServerSideProps = async (context: NextPageContext) => {
 };
 
 function MyApp({ Component, pageProps }: AppProps) {
-  const [locale, setLocale] = useState<any>();
-  const [messages, setMessages] = useState<any>();
-  const [loading, setLoading] = useState(true); // 初始状态为 true
 
+  const lang = useGetLanguage(pageProps);
+  const locale = langToLocale(lang);
+  const messages = registeredMessages[lang];
   useEffect(() => {
     if (typeof window !== 'undefined') {
       localforage.config({
@@ -69,25 +69,8 @@ function MyApp({ Component, pageProps }: AppProps) {
         version: 1.0,
         storeName: 'deepseekC', // 应用程序的存储名称
       });
-      const lang = useGetLanguage();
-      const locale = langToLocale(lang);
-      const messages = registeredMessages[lang];
-      setLocale(locale);
-      setMessages(messages);
-      setLoading(false); // 数据加载完成后设置为 false
     }
   }, []);
-
-
-
-  if (loading) {
-    return (
-      <div style={{ minHeight: '100vh', minWidth: "100vw", display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <Spin />
-      </div>
-    );
-  }
-
   return (
     <>
       <NextHeade />

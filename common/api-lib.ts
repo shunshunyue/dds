@@ -2,6 +2,8 @@ import { NextRouter } from "next/router";
 import Cookie from 'js-cookie'
 import { NextPageContext } from "next";
 
+const langs = ["en", "zh-CN"];
+
 // 中英文切换
 export const useSetLanguage = (router: NextRouter) => {
   const currentLang = Cookie.get("sbt-lang") || 'cn';
@@ -10,21 +12,19 @@ export const useSetLanguage = (router: NextRouter) => {
 };
 
 // 获取当前中英文
-export const useGetLanguage = (): "en" | "cn" => {
-  const lang = Cookie.get("sbt-lang")
-  // 验证 lang 是否为 'en' 或 'cn'，否则默认返回 'cn'
-  if (lang === "en" || lang === "cn") {
-    return lang;
+export const useGetLanguage = (pageProps: any): "en" | "cn" => {
+  const lang = pageProps.lang
+  console.log("lang", lang)
+  if (langs.includes(lang)) {
+    return lang
+  } else {
+    return "en";
   }
-  if (navigator.language === 'zh-CN') {
-    return 'cn'
-  }
-  return "en";
 };
 // 服务端
-export function getLanguageFromCookies(ctx: NextPageContext): "en" | "cn" {
-  const cookies = Cookie.parse(ctx.req?.headers.cookie || '');
-  return cookies.lang === 'en' || cookies.lang === 'cn' ? cookies.lang : 'cn';
+export function getLanguageFromCookies(ctx: NextPageContext): string {
+  const lang = ctx.req?.headers["accept-language"]?.split(",")[0];
+  return lang || "en";
 }
 
 // 判断是否移动端
