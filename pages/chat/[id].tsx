@@ -3,8 +3,17 @@ import { Historical } from 'components/historical';
 import React from 'react';
 import styles from './index.module.less';
 import { Header } from 'components/h2-header';
+import { NextPageContext } from 'next';
+import { getLanguageFromCookies } from 'common/api-lib';
 
-
+export const getServerSideProps = async (context: NextPageContext) => {
+  const lang = getLanguageFromCookies(context);
+  return {
+    props: {
+      lang,
+    },
+  };
+};
 const HomePage = () => {
 
 
