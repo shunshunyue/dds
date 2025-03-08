@@ -23,6 +23,8 @@ export const Retract = () => {
         message: [],
         isloading: false,
         conversationsUUid: "",
+        has_deep_think: '1'
+
       })
     }, 0)
 

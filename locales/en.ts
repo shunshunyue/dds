@@ -35,5 +35,6 @@ export default {
   "请输入您的邮箱": "Please enter your email",
   "注册": "Register",
   "注册成功": "Registration Successful",
-  "取消支付": "Payment Cancelled"
+  "取消支付": "Payment Cancelled",
+  "联系我们": "Contact Us"
 }

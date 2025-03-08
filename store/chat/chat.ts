@@ -35,7 +35,7 @@ export const chatsAtom = atom<chatType>({
   message: [],
   isloading: false,
   conversationsUUid: "",
-  has_deep_think: '0'
+  has_deep_think: '1'
 })
 
 
