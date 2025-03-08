@@ -1,4 +1,3 @@
-import { useGetLanguage } from 'common/api-lib';
 import { useIntl } from 'react-intl';
 
 
@@ -21,28 +20,5 @@ const useTranslation = () => {
   return { t };
 };
 
-// 月份中、英文
-export const getMonthIntl = (month: number) => {
-  const lang = useGetLanguage()
-  const months = {
-    en: [
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-    ],
-    cn: [
-      "1月", "2月", "3月", "4月", "5月", "6月",
-      "7月", "8月", "9月", "10月", "11月", "12月"
-    ]
-  };
-  if (!months[lang]) {
-    throw new Error(`Invalid language: ${lang}`);
-  }
-
-  if (month < 1 || month > 12) {
-    throw new Error(`Invalid month: ${month}. Please enter a number between 1 and 12.`);
-  }
-
-  return months[lang][month - 1];
-  }
 
 export default useTranslation;

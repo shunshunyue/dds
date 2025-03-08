@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import { Pagination, ConfigProvider, Empty } from "antd";
-import { useGetLanguage, IsMobile } from "common/api-lib";
+import { IsMobile } from "common/api-lib";
 
 /**
  * 分页组件
@@ -17,7 +17,7 @@ export const PaginationComp: React.FC<{
   onChange?: (current: number, size: number) => void;
   hideNoData?: boolean
 }> = ({ total, current = 1, style, onChange, hideNoData }) => {
-  const lang = useGetLanguage();
+  const lang = "en";
   const [locale, setLocale] = useState<any>();
   const [isMobile, setIsMobile] = useState(false);
 
