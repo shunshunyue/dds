@@ -6,6 +6,12 @@ import { registeredMessages } from "utils/translation";
 import '../public/antd.min.css';
 import enUS from "antd/lib/locale/en_US";
 import zhCN from "antd/lib/locale/zh_CN";
+import itIT from "antd/lib/locale/it_IT";
+import gaIE from "antd/lib/locale/ga_IE";
+import frFR from "antd/lib/locale/fr_FR";
+import esES from "antd/lib/locale/es_ES";
+import deDE from "antd/lib/locale/de_DE";
+
 import { Locale } from "antd/es/locale";
 import { getLanguageFromCookies, useGetLanguage } from "common/api-lib";
 import { NextPageContext } from "next";
@@ -36,6 +42,41 @@ const langToLocaleMap = {
     antd: zhCN,
     reactIntl: "zh-CN",
     urlSuffix: "-cn",
+  },
+  it: {
+    antd: itIT,
+    reactIntl: "it-IT",
+    urlSuffix: "-it",
+  },
+  ga: {
+    antd: gaIE,
+    reactIntl: "ga-IE",
+    urlSuffix: "-ga",
+  },
+  fr: {
+    antd: frFR,
+    reactIntl: "fr-FR",
+    urlSuffix: "-fr",
+  },
+  es: {
+    antd: esES,
+    reactIntl: "es-ES",
+    urlSuffix: "-es",
+  },
+  de: {
+    antd: deDE,
+    reactIntl: "de-DE",
+    urlSuffix: "-de",
+  },
+  'en-CA': {
+    antd: enUS,
+    reactIntl: "en-CA",
+    urlSuffix: "-en-CA",
+  },
+  'en-AU': {
+    antd: enUS,
+    reactIntl: "en-AU",
+    urlSuffix: "-en-AU",
   },
 };
 

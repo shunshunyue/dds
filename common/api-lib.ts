@@ -2,7 +2,7 @@ import { NextRouter } from "next/router";
 import Cookie from 'js-cookie'
 import { NextPageContext } from "next";
 
-const langs = ["en", "zh-CN"];
+const langs = ["en", "zh-CN", "it", "ga", "fr", "es", "de", "en-US", "en-CA", "en-AU"];
 
 // 中英文切换
 export const useSetLanguage = (router: NextRouter) => {
@@ -14,7 +14,6 @@ export const useSetLanguage = (router: NextRouter) => {
 // 获取当前中英文
 export const useGetLanguage = (pageProps: any): "en" | "cn" => {
   const lang = pageProps.lang
-  console.log("lang", lang)
   if (langs.includes(lang)) {
     return lang
   } else {
