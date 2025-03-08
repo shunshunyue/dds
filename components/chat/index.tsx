@@ -18,7 +18,7 @@ export const Chat = () => {
   const router = useRouter()
   const { t } = useTranslation()
 
-  const munuID = router.query.id as string
+  const munuID = (router.query.id)?.[0]
   useEffect(() => {
     if (chatEndRef.current) {
       chatEndRef.current.scrollIntoView({ behavior: 'smooth' });
@@ -34,7 +34,7 @@ export const Chat = () => {
         localChat = {
           message: [],
           isloading: false,
-          conversationsUUid: munuID,
+          conversationsUUid: munuID as string,
         }
       }
       const res = await useRequest('/messages', {
@@ -98,7 +98,7 @@ export const Chat = () => {
     router.push(`/`)
   }
   useEffect(() => {
-    if (munuID && chats.conversationsUUid !== munuID) {
+    if (!!munuID && chats.conversationsUUid !== munuID) {
       getMessage()
     } else {
       setLoading(false)

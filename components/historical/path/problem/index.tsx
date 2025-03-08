@@ -159,7 +159,7 @@ const ChatItem = (props: historical) => {
   const { id, lable } = props
   const setHistoricalRecords = useSetAtom(historicalRecordsStora)
   const router = useRouter()
-  const munuID = router.query.id as string
+  const munuID = (router.query.id)?.[0]
   const isSelect = munuID === id
   const [_, setChats] = useAtom(chatsAtom)
   const { t } = useTranslation()
