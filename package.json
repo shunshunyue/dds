@@ -17,6 +17,7 @@
     "@ant-design/static-style-extract": "^1.0.2",
     "@babel/core": "^7.18.5",
     "@types/qr-image": "^3.2.5",
+    "@types/request-ip": "^0.0.41",
     "@types/uuid": "^10.0.0",
     "antd": "^5.5.0",
     "antd-img-crop": "^4.12.2",

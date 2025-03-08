@@ -1,12 +1,16 @@
 import { EventSourcePolyfill } from 'event-source-polyfill';
-
+import requestIp from 'request-ip';
 export default function handler(req: any, res: any) {
   if (req.method !== 'GET') {
     res.status(405).end(); // Method Not Allowed
     return;
   }
+
+  // 获取用户 IP 地址
+  const clientIp = requestIp.getClientIp(req);
+
   const path = req.url?.replace(/^\/api/, "")
-  const url = `${process.env.NEXT_PUBLIC_SERVER_SITE}${path}`;
+  const url = `${process.env.NEXT_PUBLIC_SERVER_SITE}${path}&ip=${clientIp}`;
 
   const headers = {
     'authorization': req.headers.authorization,
