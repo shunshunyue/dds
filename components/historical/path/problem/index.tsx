@@ -134,7 +134,7 @@ export const ProblemBox = (props: {
 
       </div>
       <div className={styles['footer-box']}>
-        {(!progress && !!userInfo?.id) && <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
+        { <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
           window.open('https://discord.gg/3W3UxPvE', '_blank')
         }}>
           <DiscordOutlined style={{ fontSize: 20 }} />
