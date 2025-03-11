@@ -1,4 +1,4 @@
-import { CommentOutlined, DiscordOutlined, MenuFoldOutlined, MoreOutlined, RocketTwoTone, UserOutlined } from '@ant-design/icons'
+import { CommentOutlined, MenuFoldOutlined, MoreOutlined, RocketTwoTone, UserOutlined } from '@ant-design/icons'
 import styles from './index.module.less'
 import { App, Avatar, Button, Dropdown, MenuProps, Spin, Tooltip } from 'antd'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
@@ -134,12 +134,12 @@ export const ProblemBox = (props: {
 
       </div>
       <div className={styles['footer-box']}>
-        { <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
+        {/* { <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
           window.open('https://discord.gg/3W3UxPvE', '_blank')
         }}>
           <DiscordOutlined style={{ fontSize: 20 }} />
           <div>{t("联系我们")}</div>
-        </div>}
+        </div>} */}
         {(!progress && !!userInfo?.id) && <div className={styles['userInfo']} style={{ border: '1px solid  rgb(77, 107, 254)' }} onClick={() => {
           setUpgradeShow(true)
         }}>
