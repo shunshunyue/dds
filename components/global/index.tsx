@@ -8,6 +8,7 @@ import { upgradeShowAtom } from "store/upgrade/upgrade";
 import { user_token } from "utils/getb-token";
 import { isInIframe } from "utils/ifInifarme";
 import useTranslation from 'utils/useTranslation'; // 引入翻译功能
+import { useRouter } from "next/router";
 declare const Stripe: any; // 全局声明 Stripe
 
 export const GlobalC = () => {
@@ -15,7 +16,8 @@ export const GlobalC = () => {
   const [upgradeShow, setUpgradeShow] = useAtom(upgradeShowAtom)
   const [loading, setLoading] = useState(false)
   const { t } = useTranslation(); // 使用翻译功能
-
+  const router = useRouter()
+  const source = router.query.source
   const getUserInfo = async () => {
     const userInfo = await useRequest<userInfoType>('/user/info', {
       method: "GET",
@@ -40,10 +42,14 @@ export const GlobalC = () => {
     } else {
       setLoading(true)
       const stripe = Stripe(process.env.NEXT_PUBLIC_PAY_PUBLIC_KEY); // 你的 Stripe 公钥
+
+
+
       const session = await useRequest<any>('/create-checkout-session', {
         method: "POST",
         data: {
           token: user_token(),
+          source: source,
           amount: process.env.NEXT_PUBLIC_PAY_AMOUAT
         }
       }, true) as any;
