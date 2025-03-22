@@ -17,6 +17,13 @@ export const LoginModel = () => {
   const router = useRouter()
 
   const gLogin = () => {
+    if (!!window?.ReactNativeWebView) {
+      window.ReactNativeWebView.postMessage(JSON.stringify({
+        type: "nativeGoogleLogin",
+        val: ""
+      }))
+      return
+    }
     if (isInIframe()) {
       message.warning(t("请在打开的新标签页登录后重新打开插件"));
       window.parent.postMessage({ action: "open-new-tab", url: "https://chat.deepseeskai.com/cj_login" }, "*");

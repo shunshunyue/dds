@@ -27,6 +27,13 @@ const Register: React.FC = () => {
     message.success(t('注册成功'));
     localStorage.setItem("token", res.data.token);
     Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true });
+    if (!!window?.ReactNativeWebView) {
+      window.ReactNativeWebView.postMessage(JSON.stringify({
+        type: "login",
+        val: res.data.token
+      }))
+      return
+    }
     router.reload();
   };
 

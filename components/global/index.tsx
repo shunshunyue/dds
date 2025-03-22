@@ -71,7 +71,6 @@ export const GlobalC = () => {
         </div>
         <p className={styles.description}>{t("解锁高级功能，提升您的体验")}</p>
         <ul className={styles.features}>
-          <li className={styles.feature}>{t("独家年度优惠")}</li>
           <li className={styles.feature}>{t("访问未来的 DeepSeek 模型")}</li>
           <li className={styles.feature}>{t("无限制使用")}</li>
           <li className={styles.feature}>{t("更稳定")}</li>

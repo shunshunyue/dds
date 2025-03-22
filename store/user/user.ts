@@ -8,7 +8,8 @@ export type userInfoType = {
   id: number,
   mobile: number,
   updated_at: number,
-  valid_date: string
+  valid_date: string,
+  token: string,
 }
 
 export const userInfoAtom = atom<userInfoType | null>(null)

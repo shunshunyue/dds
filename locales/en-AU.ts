@@ -19,7 +19,7 @@ export default {
   "解锁高级功能，提升您的体验": "Unlock premium features and enhance your experience",
   "访问未来的 DeepSeek 模型": "Access to future DeepSeek models",
   "无限制使用": "Unlimited Usage",
-  "更稳定": "More Stable",
+  "更稳定": "More Stable - Say goodbye to server is busy",
   "立即购买": "Buy Now",
   "注册失败": "Registration Failed",
   "支付成功": "Payment Successful",

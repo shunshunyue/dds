@@ -6,7 +6,11 @@ import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie';
 import { useRouter } from 'next/router';
 import useTranslation from 'utils/useTranslation';
-
+declare global {
+  interface Window {
+    ReactNativeWebView: any;
+  }
+}
 const Login: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const router = useRouter();
@@ -26,7 +30,15 @@ const Login: React.FC = () => {
         return message.error(`${t("登录失败")}:${res.message}`);
       }
       localStorage.setItem("token", res.data.token);
+
       Cookie.set("token", res.data.token, { sameSite: 'None', Secure: true });
+      if (!!window?.ReactNativeWebView) {
+        window.ReactNativeWebView.postMessage(JSON.stringify({
+          type: "login",
+          val: res.data.token
+        }))
+        return
+      }
       router.reload();
     } catch (err) {
       console.log("err=========", err);
