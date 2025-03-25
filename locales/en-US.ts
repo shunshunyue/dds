@@ -20,7 +20,7 @@ export default {
   "访问未来的 DeepSeek 模型": "Access to future DeepSeek models",
   "无限制使用": "Unlimited Usage",
   "更稳定": "More Stable",
-  "立即购买": "Buy Now",
+  "立即购买": "Secure Purchase with Stripe",
   "注册失败": "Registration Failed",
   "支付成功": "Payment Successful",
   "登录": "Sign In",

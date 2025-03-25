@@ -15,6 +15,7 @@ export const GlobalC = () => {
   const [userInfo, setUserInfo] = useAtom(userInfoAtom)
   const [upgradeShow, setUpgradeShow] = useAtom(upgradeShowAtom)
   const [loading, setLoading] = useState(false)
+  const [loading1, setLoading1] = useState(false)
   const { t } = useTranslation(); // 使用翻译功能
   const router = useRouter()
   const source = router.query.source
@@ -42,9 +43,6 @@ export const GlobalC = () => {
     } else {
       setLoading(true)
       const stripe = Stripe(process.env.NEXT_PUBLIC_PAY_PUBLIC_KEY); // 你的 Stripe 公钥
-
-
-
       const session = await useRequest<any>('/create-checkout-session', {
         method: "POST",
         data: {
@@ -56,7 +54,26 @@ export const GlobalC = () => {
       stripe.redirectToCheckout({ sessionId: session.id });
     }
   }
+  const handlePay = async () => {
+    if (isInIframe()) {
+      message.warning(t("请在打开的新标签页购买后重新打开插件"))
+      window.parent.postMessage({ action: "open-new-tab", url: "https://chat.deepseeskai.com?trigger=ext_chrome_btm_upgrd" }, "*");
+    } else {
+      setLoading1(true)
+      const session = await useRequest<any>('/paypal/orders', {
+        method: "POST",
+        data: {
+          token: user_token(),
+          source: source,
+          amount: process.env.NEXT_PUBLIC_PAY_AMOUAT
+        }
+      }, true) as any;
+      window.location.href = session.url
+      setLoading1(false)
 
+    }
+
+  }
   return <>
     <Modal title={t("升级套餐")} open={upgradeShow} onCancel={() => {
       setUpgradeShow(false)
@@ -75,8 +92,15 @@ export const GlobalC = () => {
           <li className={styles.feature}>{t("无限制使用")}</li>
           <li className={styles.feature}>{t("更稳定")}</li>
         </ul>
-        <Button loading={loading} onClick={upgrade} className={styles.button} type="primary">{t("立即购买")}</Button>
+        <div className="gap-[10px]">
+          <Button loading={loading1} onClick={handlePay} className={styles.button} type="primary">{"PayPal"}</Button>
+          <Button loading={loading} onClick={upgrade} className={styles.button} type="primary">{"Stripe - Credit Card/Apple Pay/Google Pay/Link"}</Button>
+        </div>
       </div>
     </Modal>
+
   </>
 }
+
+
+
