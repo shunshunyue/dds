@@ -1,9 +1,9 @@
-import { Button, message, Modal } from "antd";
+import {  message, Modal } from "antd";
+import { SfModal } from "./SfModal";
 import { useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { userInfoAtom, userInfoType } from "store/user/user";
 import { useRequest } from "utils/request";
-import styles from './index.module.less'
 import { upgradeShowAtom } from "store/upgrade/upgrade";
 import { user_token } from "utils/getb-token";
 import { isInIframe } from "utils/ifInifarme";
@@ -75,28 +75,10 @@ export const GlobalC = () => {
 
   }
   return <>
-    <Modal title={t("升级套餐")} open={upgradeShow} onCancel={() => {
+    <Modal open={upgradeShow} width={460} closeIcon={false} onCancel={() => {
       setUpgradeShow(false)
     }} footer={false}>
-      <div className={styles.modal}>
-        <div className={styles['exclusive-tag']}>{t("独家年度优惠")}</div>
-        <h1 className={styles.title}>{t("高级计划")}</h1>
-        <div className={styles['price-container']}>
-          <span className={styles.price}>${process.env.NEXT_PUBLIC_PAY_AMOUAT}</span>
-          <span className={styles.period}>{t("/年")}</span>
-          <div className={styles['original-price']}>{t("$99.99/年")}</div>
-        </div>
-        <p className={styles.description}>{t("解锁高级功能，提升您的体验")}</p>
-        <ul className={styles.features}>
-          <li className={styles.feature}>{t("访问未来的 DeepSeek 模型")}</li>
-          <li className={styles.feature}>{t("无限制使用")}</li>
-          <li className={styles.feature}>{t("更稳定")}</li>
-        </ul>
-        <div className="gap-[10px]">
-          <Button loading={loading1} onClick={handlePay} className={styles.button} type="primary">{"PayPal"}</Button>
-          <Button loading={loading} onClick={upgrade} className={styles.button} type="primary">{"Stripe - Credit Card/Apple Pay/Google Pay/Link"}</Button>
-        </div>
-      </div>
+      <SfModal onStripePayment={upgrade} onPayPalPayment={handlePay} loading={loading} loading1={loading1} />
     </Modal>
 
   </>
