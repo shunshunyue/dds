@@ -44,13 +44,13 @@ export const LoginModel = () => {
       </div>
       <div onClick={() => {
         setLoginShow(false);
-      }} style={{ textAlign: "right" }}>{t("登录代表您同意")} <span onClick={() => {
+      }} style={{ textAlign: "center" }}>{t("登录代表您同意")}, <span onClick={() => {
         router.push("/privacy");
       }} style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }}> {t("隐私政策")}</span>  </div>
-      {model == 'login' && <div style={{ textAlign: "right" }}>{t("没有账号去")}，<span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }} onClick={() => {
+      {model == 'login' && <div style={{ textAlign: "center" }}>{t("没有账号去")}, <span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }} onClick={() => {
         setModel("register");
       }} >{t("注册")}</span> </div>}
-      {model == 'register' && <div style={{ textAlign: "right" }}>{t("已有账号去")}，<span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }} onClick={() => {
+      {model == 'register' && <div style={{ textAlign: "center" }}>{t("已有账号去")}, <span style={{ color: "rgb(77, 107, 254)", cursor: "pointer" }} onClick={() => {
         setModel("login");
       }} >{t("登录")}</span> </div>}
     </Modal>
