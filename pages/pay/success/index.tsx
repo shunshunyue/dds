@@ -22,7 +22,7 @@ const Success = () => {
       const token = router.query.token
       if (token) {
         useRequest<any>(`/paypal/orders/${token}/capture`, {
-          method: "GET",
+          method: "POST",
           data: {
           }
         }, true);
