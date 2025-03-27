@@ -3,13 +3,11 @@ import styles from './index.module.less';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message } from 'antd';
 import { useRequest } from 'utils/request';
-import { useRouter } from 'next/router';
 import Cookie from 'js-cookie';
 import useTranslation from 'utils/useTranslation';
 
 const Register: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
-  const router = useRouter();
   const { t } = useTranslation();
 
   const onFinish = async (values: any) => {
@@ -34,7 +32,9 @@ const Register: React.FC = () => {
       }))
       return
     }
-    router.reload();
+    window.location.href="/googleLogin"
+
+
   };
 
   return (

@@ -4,7 +4,6 @@ import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { Button, Form, Input, message } from 'antd';
 import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie';
-import { useRouter } from 'next/router';
 import useTranslation from 'utils/useTranslation';
 declare global {
   interface Window {
@@ -13,7 +12,6 @@ declare global {
 }
 const Login: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
-  const router = useRouter();
   const { t } = useTranslation();
 
   const onFinish = async (values: any) => {
@@ -39,7 +37,7 @@ const Login: React.FC = () => {
         }))
         return
       }
-      router.reload();
+      window.location.href="/googleLogin"
     } catch (err) {
       console.log("err=========", err);
     }

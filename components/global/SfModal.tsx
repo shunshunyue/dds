@@ -14,34 +14,33 @@ export const SfModal: React.FC<{
   return (
     <div className={styles.modal}>
       <button className={styles.closeButton} onClick={() => setUpgradeShow(false)}>×</button>
-      <div className={styles.badge}>Exclusive Annual Deal</div>
-      <h1>Premium Plan</h1>
+      <div className={styles.badge}>Limited-Time Offer</div>
       <div className={styles.price}>$19.99/Year</div>
-      <div className={styles.originalPrice}>$99.99/Year</div>
+      <div className={styles.originalPrice}>ChatGPT Plus:$240/Year</div>
       <div className={styles.features}>
         <div className={styles.feature}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M16.704 5.296a1 1 0 010 1.408l-8 8a1 1 0 01-1.408 0l-4-4a1 1 0 011.408-1.408L8 12.592l7.296-7.296a1 1 0 011.408 0z" fill="currentColor"/>
           </svg>
-          Only $1.67/Month
+          Say goodbye to "Server is Busy"
         </div>
         <div className={styles.feature}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M16.704 5.296a1 1 0 010 1.408l-8 8a1 1 0 01-1.408 0l-4-4a1 1 0 011.408-1.408L8 12.592l7.296-7.296a1 1 0 011.408 0z" fill="currentColor"/>
           </svg>
-          Access to Future DeepSeek Model
+          No auto-renewal, pay as you go
         </div>
         <div className={styles.feature}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M16.704 5.296a1 1 0 010 1.408l-8 8a1 1 0 01-1.408 0l-4-4a1 1 0 011.408-1.408L8 12.592l7.296-7.296a1 1 0 011.408 0z" fill="currentColor"/>
           </svg>
-          Say Goodbye to "Server is Busy"
+          Access to future Deepseek model
         </div>
         <div className={styles.feature}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M16.704 5.296a1 1 0 010 1.408l-8 8a1 1 0 01-1.408 0l-4-4a1 1 0 011.408-1.408L8 12.592l7.296-7.296a1 1 0 011.408 0z" fill="currentColor"/>
           </svg>
-          Unlimited Usage
+          Unlimited usage for only $1.67/month
         </div>
       </div>
       <div className={styles.paymentButtons}>
