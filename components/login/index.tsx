@@ -5,6 +5,7 @@ import { Button, Form, Input, message } from 'antd';
 import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie';
 import useTranslation from 'utils/useTranslation';
+import { getUserDeviceType } from 'utils/getUaType';
 declare global {
   interface Window {
     ReactNativeWebView: any;
@@ -16,14 +17,19 @@ const Login: React.FC = () => {
 
 
   const onFinish = async (values: any) => {
-
+    const _values = JSON.parse(JSON.stringify(values || {}))
+    const _res = await fetch("api/getClienIP")
+    const clan = await _res.json()
+    const ua = getUserDeviceType()
+    _values.ip = clan.ip
+    _values.ua = ua
     try {
       setLoading(true);
       const res = await useRequest<{
         token: string;
       }>('/user/login', {
         method: 'POST',
-        data: values,
+        data: _values,
       }, true);
       if (res.message !== 'Login successful!') {
         setLoading(false);

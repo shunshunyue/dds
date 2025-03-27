@@ -5,18 +5,25 @@ import { Button, Form, Input, message } from 'antd';
 import { useRequest } from 'utils/request';
 import Cookie from 'js-cookie';
 import useTranslation from 'utils/useTranslation';
+import { getUserDeviceType } from 'utils/getUaType';
 
 const Register: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const { t } = useTranslation();
 
   const onFinish = async (values: any) => {
+    const _values = JSON.parse(JSON.stringify(values || {}))
+    const _res = await fetch("api/getClienIP")
+    const clan = await _res.json()
+    const ua = getUserDeviceType()
+    _values.ip = clan.ip
+    _values.ua = ua
     setLoading(true);
     const res = await useRequest<{
       token: string;
     }>('/user/register', {
       method: 'POST',
-      data: values,
+      data: _values,
     }, true);
     if (res.message !== 'User registered successfully!') {
       setLoading(false);
@@ -32,7 +39,7 @@ const Register: React.FC = () => {
       }))
       return
     }
-    window.location.href="/googleLogin"
+    window.location.href = "/googleLogin"
 
 
   };
