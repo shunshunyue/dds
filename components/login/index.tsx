@@ -14,7 +14,9 @@ const Login: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const { t } = useTranslation();
 
+
   const onFinish = async (values: any) => {
+
     try {
       setLoading(true);
       const res = await useRequest<{
@@ -37,7 +39,7 @@ const Login: React.FC = () => {
         }))
         return
       }
-      window.location.href="/googleLogin"
+      window.location.href = "/googleLogin"
     } catch (err) {
       console.log("err=========", err);
     }
