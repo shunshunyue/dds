@@ -17,7 +17,7 @@ export const useGetLanguage = (pageProps: any): "en" | "cn" => {
   if (langs.includes(lang)) {
     return lang
   } else {
-    return "en";
+    return "cn";
   }
 };
 // 服务端
