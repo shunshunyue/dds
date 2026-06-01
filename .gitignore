@@ -34,4 +34,4 @@ yarn-error.log*
 *.tsbuildinfo
 
 # 测试用的不提交
-antd.min.css
+antd.min.css".env*" 
